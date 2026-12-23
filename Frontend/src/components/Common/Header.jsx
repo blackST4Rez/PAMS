@@ -22,8 +22,8 @@ const Header = () => {
     const showAuthButtons = !user;
 
     return (
-        <div className="bg-[#111112] sticky top-0 z-2000">
-            <div className="flex h-20 bg-[#111112] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="sticky top-0 z-2000">
+            <div className="flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center gap-3">
                     {showHamburger && (
                         <button
@@ -39,8 +39,8 @@ const Header = () => {
                     <Link to="/" className="flex gap-3 items-center">
                         <img src={LogoImage} alt="Logo" className="w-12 h-12" />
                         <div className="flex flex-col leading-tight">
-                            <span className="font-bold text-xl text-[#173ef0]">PMS</span>
-                            <p className="text-white text-xs">Asset Management</p>
+                            <span className="font-bold text-xl text-[#0021b2]">PMS</span>
+                            <p className="text-black text-lg font-semibold">Asset Management System</p>
                         </div>
                     </Link>
                 </div>
@@ -48,12 +48,12 @@ const Header = () => {
                 {showAuthButtons && (
                     <div className="flex items-center gap-2 sm:gap-3">
                         <Link to="/login">
-                            <button className="flex items-center justify-center bg-[#173ef0] text-white px-4 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm sm:text-base hover:bg-[#0020ad] transition-colors cursor-pointer">
+                            <button className="flex items-center justify-center bg-[#0021b2] text-white px-4 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm sm:text-base hover:bg-[#0020ad] transition-colors cursor-pointer">
                                 Log In
                             </button>
                         </Link>
                         <Link to="/register" className="hidden sm:block">
-                            <button className="flex items-center justify-center bg-[#173ef0] text-white px-4 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm sm:text-base hover:bg-[#0020ad] transition-colors cursor-pointer">
+                            <button className="flex items-center justify-center bg-[#0021b2] text-white px-4 sm:px-6 py-2.5 sm:py-3 font-semibold text-sm sm:text-base hover:bg-[#0020ad] transition-colors cursor-pointer">
                                 Register
                             </button>
                         </Link>

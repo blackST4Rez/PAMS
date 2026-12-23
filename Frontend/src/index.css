@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
 * {
-    font-family: 'Google Sans Flex', sans-serif;
+    font-family: 'Arimo', sans-serif;
+}
+
+.itext{
+    font-family: 'Arapey', serif;
 }
 
 /* Hide scrollbars for the whole page — Chrome, Safari, Edge */
