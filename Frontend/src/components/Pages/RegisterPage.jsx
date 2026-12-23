@@ -210,7 +210,7 @@ const RegisterPage = () => {
                                         name="email"
                                         value={form.email}
                                         onChange={onChange}
-                                        placeholder="you@example.com"
+                                        placeholder="John.Doe@gaurishankar.gov.np"
                                         className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                 </div>
@@ -227,7 +227,7 @@ const RegisterPage = () => {
                                         name="phone"
                                         value={form.phone}
                                         onChange={onChange}
-                                        placeholder="+977-98XXXXXXXX"
+                                        placeholder="9801234567"
                                         className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                 </div>
@@ -246,8 +246,10 @@ const RegisterPage = () => {
                                         type="text"
                                         name="municipality"
                                         value={form.municipality}
+                                        tabIndex={-1}
+                                        onFocus={(e) => e.target.blur()}
                                         readOnly
-                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none transition-colors"
+                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none transition-colors cursor-not-allowed select-none"
                                     />
                                 </div>
                             </div>
@@ -301,9 +303,9 @@ const RegisterPage = () => {
                                         tabIndex={-1}
                                     >
                                         {showPassword ? (
-                                            <FaEyeSlash className="w-4 h-4" />
-                                        ) : (
                                             <FaEye className="w-4 h-4" />
+                                        ) : (
+                                            <FaEyeSlash className="w-4 h-4" />
                                         )}
                                     </button>
                                 </div>
