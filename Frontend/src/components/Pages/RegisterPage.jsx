@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { GrLogout } from 'react-icons/gr';
 import {
     BiUser, BiEnvelope, BiLock, BiArrowFromLeft, BiPhone, BiMapPin,
     BiCheckCircle,
@@ -99,32 +100,32 @@ const RegisterPage = () => {
                 <Header />
 
                 <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-6">
-                    <h2 className="text-7xl italic font-bold text-white text-center drop-shadow-md mb-4">
+                    <h2 className="itext text-7xl text-white text-center mb-4 ">
                         Registration Submitted
                     </h2>
 
                     <div className="relative max-w-lg w-full p-6 sm:p-8 text-center">
-                        <BiCheckCircle className="w-12 h-12 sm:w-14 sm:h-14 text-green-400 mx-auto mb-3" />
-                        <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-4">
+                        <BiCheckCircle className="w-12 h-12 sm:w-14 sm:h-14 text-[#0cf556] mx-auto mb-3" />
+                        <p className="text-black text-lg leading-relaxed mb-4">
                             Your registration is pending approval. An administrator
                             will review your request and assign your role.
                         </p>
 
                         <div className="p-3 mb-4">
-                            <p className="text-sm font-semibold text-[#7c8cff] uppercase tracking-wider mb-3 text-center">
-                                What happens next
+                            <p className="itext text-4xl text-[#00ff51] mb-3 text-center">
+                                What happens next ?
                             </p>
-                            <ul className="space-y-1.5 text-sm text-white/80 text-left inline-block">
+                            <ul className="space-y-1.5 text-md text-black font-semibold text-left inline-block">
                                 <li className="flex items-start gap-3">
-                                    <span className="text-[#7c8cff] shrink-0 mt-0.5">•</span>
+                                    <span className="text-black shrink-0 mt-0.5">•</span>
                                     <span>An admin reviews your request in the Users panel</span>
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <span className="text-[#7c8cff] shrink-0 mt-0.5">•</span>
+                                    <span className="text-black shrink-0 mt-0.5">•</span>
                                     <span>They assign you a role based on your department</span>
                                 </li>
                                 <li className="flex items-start gap-3">
-                                    <span className="text-[#7c8cff] shrink-0 mt-0.5">•</span>
+                                    <span className="text-black shrink-0 mt-0.5">•</span>
                                     <span>You can log in once your account is approved</span>
                                 </li>
                             </ul>
@@ -132,9 +133,10 @@ const RegisterPage = () => {
 
                         <Link
                             to="/login"
-                            className="inline-flex items-center gap-2 text-[#7c8cff] font-semibold hover:text-[#173ef0] text-sm sm:text-base"
+                            className="inline-flex items-center gap-2 text-black font-semibold hover:text-[#0021b2] text-md hover:underline"
                         >
-                            ← Back to Sign In
+                            <GrLogout className="w-4 h-4" />
+                            Back to Sign In
                         </Link>
                     </div>
                 </div>

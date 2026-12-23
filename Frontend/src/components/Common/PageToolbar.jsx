@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GoInbox } from "react-icons/go";
-import { GrLogout, GrNotification } from 'react-icons/gr';
+import { GrLogout, GrNotification, GrServices, GrTransaction } from 'react-icons/gr';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
     FaSearch,
@@ -10,7 +10,6 @@ import {
     FaBars,
     FaUserCircle,
     FaUserCog,
-    FaHistory,
     FaCheckCircle,
     FaExclamationTriangle,
     FaInfoCircle,
@@ -216,10 +215,11 @@ const PageToolbar = () => {
                     <FaBars className="w-4 h-4" />
                 </button>
 
+                {/* Desktop toggle: absolute so it doesn't push the search bar */}
                 <button
                     type="button"
                     onClick={toggleSidebar}
-                    className="hidden lg:flex shrink-0 items-center justify-center w-9 h-9 text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                    className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 items-center justify-center w-9 h-9 text-black hover:text-[#0021b2] transition-colors z-10"
                     aria-label="Toggle sidebar"
                     title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                 >
@@ -240,34 +240,26 @@ const PageToolbar = () => {
                     className="
                         relative flex items-center
                         flex-1 min-w-0 lg:max-w-md
+                        lg:ml-12
                         pl-9 pr-2 sm:pr-3 lg:pr-16 py-2
-                        bg-[#1e1e1e] border border-white/10
+                        bg-white hover:bg-[#1d1d1d17] border border-black/50 transition-all duration-150
                         text-left
-                        transition-colors duration-150
-                        hover:bg-[#1e1e1e] hover:border-white/20
                         focus:outline-none focus:ring-2 focus:ring-[#173ef0] focus:ring-inset
                     "
                     aria-label="Open search"
                 >
-                    <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white pointer-events-none" />
-                    <span className="text-white/40 text-sm truncate">
+                    <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black pointer-events-none" />
+                    <span className="text-black text-md truncate font-semibold">
                         Search…
                     </span>
-                    <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden lg:inline-block text-[10px] font-mono text-white/40 border border-white/10 px-1.5 py-0.5">
+                    <kbd className="absolute right-3 top-1/2 -translate-y-1/2 hidden lg:inline-block text-sm italic font-semibold text-black border-2 border-[#0021b2] px-1.5 py-0.5">
                         Ctrl + K
                     </kbd>
                 </button>
 
                 <div className="hidden lg:block flex-1" />
 
-                {/*
-                  Right cluster is `relative` for panel positioning.
-                  The bell+panel and avatar+panel are each wrapped in
-                  their own ref'd div so outside-click detection works
-                  when clicking ON the panel.
-                */}
                 <div className="relative flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
-                    {/* Bell + panel wrapper — contains both so clicks inside panel don't close it */}
                     <div ref={notifRef} className="static">
                         <button
                             type="button"
@@ -277,14 +269,14 @@ const PageToolbar = () => {
                             }}
                             className={`relative w-9 h-9 flex items-center justify-center transition-colors ${
                                 notifOpen
-                                    ? 'bg-white/10 text-white'
-                                    : 'text-white/70 hover:text-white hover:bg-white/5'
+                                    ? 'bg-white text-black'
+                                    : 'text-black hover:text-[#0021b2]'
                             }`}
                             aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
                             aria-expanded={notifOpen}
                             aria-haspopup="dialog"
                         >
-                            <GoInbox className="w-4 h-4" />
+                            <GoInbox className="w-5 h-5" />
                             {unreadCount > 0 && (
                                 <span className="absolute top-0.5 right-0.5 min-w-4 h-4 px-1 flex items-center justify-center text-[10px] font-semibold bg-[#173ef0] text-white rounded-full ring-2 ring-[#1a1a1a] lg:ring-transparent">
                                     {unreadCount > 9 ? '9+' : unreadCount}
@@ -292,30 +284,30 @@ const PageToolbar = () => {
                             )}
                         </button>
 
-                        {/* Notification panel — absolute to the outer cluster (right-0) */}
                         {notifOpen && (
                             <div
                                 ref={notifPanelRef}
                                 role="dialog"
                                 aria-label="Notifications"
                                 className="
+                                    rounded-3xl overflow-hidden
                                     fade-slide-in absolute top-full mt-2
                                     right-0
                                     w-[calc(100vw-2rem)] sm:w-96
-                                    bg-[#161616] border border-white/10 shadow-2xl z-2000
+                                    bg-white border border-black/50 shadow-2xl z-2000
                                     flex flex-col
                                     max-h-[calc(100vh-6rem)]
                                     sm:max-h-128
                                 "
                             >
-                                <div className="shrink-0 px-4 sm:px-5 pt-4 pb-3 border-b border-white/10">
+                                <div className="shrink-0 px-4 sm:px-5 pt-4 pb-3 border-b border-black/50">
                                     <div className="flex items-center justify-between gap-3 mb-3">
                                         <div className="flex items-center gap-2 min-w-0">
-                                            <h3 className="text-sm sm:text-base font-semibold text-white truncate">
+                                            <h3 className="text-xl font-semibold text-black truncate">
                                                 Notifications
                                             </h3>
                                             {unreadCount > 0 && (
-                                                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-[#173ef0] text-white rounded">
+                                                <span className="shrink-0 text-md font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-[#0021b2] text-black rounded">
                                                     {unreadCount} new
                                                 </span>
                                             )}
@@ -324,7 +316,7 @@ const PageToolbar = () => {
                                             <button
                                                 type="button"
                                                 onClick={handleMarkAll}
-                                                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                                                className="shrink-0 inline-flex items-center gap-1.5 text-md font-semibold text-black hover:text-[#0021b2] transition-colors duration-300"
                                             >
                                                 <FaCheck className="w-3 h-3" />
                                                 Mark all
@@ -332,32 +324,32 @@ const PageToolbar = () => {
                                         )}
                                     </div>
 
-                                    <div className="flex items-center gap-1 p-0.5 bg-white/5 border border-white/10">
+                                    <div className="flex items-center gap-1 p-0.5 bg-white border border-black/50">
                                         <button
                                             type="button"
                                             onClick={() => setNotifFilter('all')}
-                                            className={`flex-1 text-xs font-medium py-1.5 transition-colors ${
+                                            className={`flex-1 text-md font-semibold py-1.5 transition-colors ${
                                                 notifFilter === 'all'
-                                                    ? 'bg-white/10 text-white'
-                                                    : 'text-white/60 hover:text-white'
+                                                    ? 'bg-white text-black'
+                                                    : 'text-black'
                                             }`}
                                         >
                                             All
-                                            <span className="ml-1 text-white/40">
+                                            <span className="ml-1 text-black">
                                                 ({notifications.length})
                                             </span>
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setNotifFilter('unread')}
-                                            className={`flex-1 text-xs font-medium py-1.5 transition-colors ${
+                                            className={`flex-1 text-md font-semibold py-1.5 transition-colors ${
                                                 notifFilter === 'unread'
-                                                    ? 'bg-white/10 text-white'
-                                                    : 'text-white/60 hover:text-white'
+                                                    ? 'bg-white/10 text-black'
+                                                    : 'text-black'
                                             }`}
                                         >
                                             Unread
-                                            <span className="ml-1 text-white/40">
+                                            <span className="ml-1 text-black">
                                                 ({unreadCount})
                                             </span>
                                         </button>
@@ -367,15 +359,15 @@ const PageToolbar = () => {
                                 <div className="flex-1 overflow-y-auto hide-scrollbar divide-y divide-white/5">
                                     {visibleNotifs.length === 0 ? (
                                         <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
-                                            <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-3">
-                                                <GrNotification className="w-5 h-5 text-white/30" />
+                                            <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center mb-3">
+                                                <GrNotification className="w-5 h-5 text-black/80" />
                                             </div>
-                                            <p className="text-sm font-medium text-white/70">
+                                            <p className="text-md font-medium text-black">
                                                 {notifFilter === 'unread'
                                                     ? 'All caught up'
                                                     : 'No notifications yet'}
                                             </p>
-                                            <p className="text-xs text-white/40 mt-1 leading-relaxed">
+                                            <p className="text-md text-black mt-1 leading-relaxed">
                                                 {notifFilter === 'unread'
                                                     ? 'You have no unread notifications.'
                                                     : 'Updates about your requests will appear here.'}
@@ -404,19 +396,19 @@ const PageToolbar = () => {
 
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex items-start justify-between gap-3">
-                                                            <p className={`text-sm leading-snug ${n.read ? 'font-normal text-white/80' : 'font-semibold text-white'}`}>
+                                                            <p className={`text-md leading-snug ${n.read ? 'font-normal text-black' : 'font-semibold text-black'}`}>
                                                                 {n.title}
                                                             </p>
                                                             {!n.read && (
-                                                                <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#173ef0]" />
+                                                                <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0021b2]" />
                                                             )}
                                                         </div>
                                                         {n.body && (
-                                                            <p className="text-xs text-white/60 mt-1 leading-snug line-clamp-2">
+                                                            <p className="text-md text-black mt-1 leading-snug line-clamp-2">
                                                                 {n.body}
                                                             </p>
                                                         )}
-                                                        <p className="text-[10px] font-mono text-white/40 uppercase tracking-wider mt-1.5">
+                                                        <p className="text-md font-semibold text-[#0021b2] mt-1.5">
                                                             {timeAgo(n.createdAt)}
                                                         </p>
                                                     </div>
@@ -427,8 +419,8 @@ const PageToolbar = () => {
                                 </div>
 
                                 {notifications.length > 0 && (
-                                    <div className="shrink-0 border-t border-white/10 px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2 bg-[#161616]">
-                                        <p className="text-[11px] text-white/40 truncate">
+                                    <div className="shrink-0 border-t border-black/50 px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2 bg-white">
+                                        <p className="text-md text-black truncate">
                                             {unreadCount > 0
                                                 ? `${unreadCount} unread`
                                                 : 'All read'}
@@ -436,7 +428,7 @@ const PageToolbar = () => {
                                         <button
                                             type="button"
                                             onClick={goToNotificationsTab}
-                                            className="shrink-0 text-xs font-medium text-[#7c8cff] hover:text-[#173ef0] transition-colors"
+                                            className="shrink-0 text-md font-semibold text-[#0021b2] hover:text-black transition-colors"
                                         >
                                             View all
                                         </button>
@@ -446,7 +438,6 @@ const PageToolbar = () => {
                         )}
                     </div>
 
-                    {/* Avatar + profile panel wrapper */}
                     <div ref={menuRef} className="static">
                         <button
                             type="button"
@@ -454,7 +445,7 @@ const PageToolbar = () => {
                                 setMenuOpen((v) => !v);
                                 setNotifOpen(false);
                             }}
-                            className="w-9 h-9 flex items-center justify-center rounded-full bg-[#173ef0]/20 text-[#7c8cff] font-semibold hover:bg-[#173ef0]/30 transition-colors overflow-hidden ring-2 ring-transparent hover:ring-[#173ef0]/40"
+                            className="w-9 h-9 flex items-center justify-center rounded-full bg-[#0021b2] text-white font-semibold hover:bg-[#011672] transition-colors overflow-hidden duration-300 "
                             aria-label="Account menu"
                             aria-expanded={menuOpen}
                             aria-haspopup="menu"
@@ -477,16 +468,17 @@ const PageToolbar = () => {
                                 role="menu"
                                 aria-label="Account menu"
                                 className="
+                                    rounded-3xl overflow-hidden
                                     fade-slide-in absolute top-full mt-2
                                     right-0
                                     w-[calc(100vw-2rem)] sm:w-80
-                                    bg-[#161616] border border-white/10 shadow-2xl z-2000
+                                    bg-white border border-black/50 shadow-2xl z-2000
                                     flex flex-col
                                 "
                             >
-                                <div className="px-4 py-4 border-b border-white/10">
+                                <div className="px-4 py-4 border-b border-black/50">
                                     <div className="flex items-center gap-3">
-                                        <div className="w-11 h-11 shrink-0 rounded-full bg-[#173ef0]/20 text-[#7c8cff] font-semibold flex items-center justify-center overflow-hidden">
+                                        <div className="w-13 h-13 shrink-0 rounded-full bg-[#0021b2] text-white font-semibold flex items-center justify-center overflow-hidden">
                                             {user?.avatar ? (
                                                 <img
                                                     src={user.avatar}
@@ -494,75 +486,75 @@ const PageToolbar = () => {
                                                     className="w-full h-full object-cover"
                                                 />
                                             ) : (
-                                                <span className="text-sm">
+                                                <span className="text-md">
                                                     {initials(user?.fullName || user?.username)}
                                                 </span>
                                             )}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-sm font-semibold text-white truncate">
+                                            <p className="itext text-lg font-semibold text-black truncate">
                                                 {user?.fullName || user?.username}
                                             </p>
-                                            <p className="text-xs text-white/50 truncate mt-0.5">
+                                            <p className="text-sm font-semibold text-black truncate mt-0.5">
                                                 {user?.email || `@${user?.username}`}
                                             </p>
                                         </div>
                                     </div>
 
                                     <div className="mt-3 flex items-center gap-2 flex-wrap">
-                                        <span className="inline-flex items-center text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 bg-[#173ef0] text-white rounded">
+                                        <span className="inline-flex items-center text-sm font-semibold bg-[#0021b2] rounded px-2 py-0.5 text-white">
                                             {user?.roles?.[0]?.replace(/_/g, ' ') || 'User'}
                                         </span>
                                         {user?.roles?.length > 1 && (
-                                            <span className="text-[10px] text-white/50">
+                                            <span className="text-[10px] text-black">
                                                 +{user.roles.length - 1} more
                                             </span>
                                         )}
                                     </div>
                                 </div>
 
-                                <div className="flex border-b border-white/10">
+                                <div className="flex border-b border-black/50">
                                     <button
                                         type="button"
                                         onClick={() => setActiveTab('profile')}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors border-b-2 ${
+                                        className={`flex-1 flex items-center justify-center gap-2 py-3 text-md font-semibold transition-colors border-b-2 ${
                                             activeTab === 'profile'
-                                                ? 'text-[#173ef0] border-[#173ef0]'
-                                                : 'text-white/60 border-transparent hover:text-white'
+                                                ? 'text-[#0021b2] border-[#0021b2]'
+                                                : 'text-black border-transparent'
                                         }`}
                                     >
-                                        <FaUserCircle className="w-3.5 h-3.5" />
+                                        <FaUserCircle className="w-4 h-4" />
                                         Profile
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setActiveTab('settings')}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-medium transition-colors border-b-2 ${
+                                        className={`flex-1 flex items-center justify-center gap-2 py-3 text-md font-semibold transition-colors border-b-2 ${
                                             activeTab === 'settings'
-                                                ? 'text-[#173ef0] border-[#173ef0]'
-                                                : 'text-white/60 border-transparent hover:text-white'
+                                                ? 'text-[#0021b2] border-[#0021b2]'
+                                                : 'text-black border-transparent'
                                         }`}
                                     >
-                                        <FaUserCog className="w-3.5 h-3.5" />
+                                        <GrServices className="w-4 h-4" />
                                         Settings
                                     </button>
                                 </div>
 
                                 {activeTab === 'profile' && (
-                                    <div className="py-1.5">
+                                    <div className="py-1.5 text-black">
                                         <MenuItem
-                                            icon={<FaUserCircle className="w-4 h-4" />}
+                                            icon={<FaUserCircle className="w-4 h-4 text-black" />}
                                             label="View Profile"
                                             onClick={() => goToProfileTab('details')}
                                         />
                                         <MenuItem
-                                            icon={<GrNotification className="w-4 h-4" />}
+                                            icon={<GrNotification className="w-4 h-4 text-black" />}
                                             label="Notifications"
                                             badge={unreadCount > 0 ? unreadCount : null}
                                             onClick={goToNotificationsTab}
                                         />
                                         <MenuItem
-                                            icon={<FaHistory className="w-4 h-4" />}
+                                            icon={<GrTransaction className="w-4 h-4 text-black" />}
                                             label="Login History"
                                             onClick={() => goToProfileTab('history')}
                                         />
@@ -570,21 +562,21 @@ const PageToolbar = () => {
                                 )}
 
                                 {activeTab === 'settings' && (
-                                    <div className="py-1.5">
+                                    <div className="py-1.5 text-black">
                                         <MenuItem
-                                            icon={<FaUserCog className="w-4 h-4" />}
+                                            icon={<FaUserCog className="w-4 h-4 text-black" />}
                                             label="Account Settings"
                                             onClick={() => goToProfileTab('details')}
                                         />
                                         <MenuItem
-                                            icon={<FaHistory className="w-4 h-4" />}
+                                            icon={<GrTransaction className="w-4 h-4 text-black" />}
                                             label="Login History"
                                             onClick={() => goToProfileTab('history')}
                                         />
                                     </div>
                                 )}
 
-                                <div className="border-t border-white/10 py-1.5">
+                                <div className="border-t border-black/50 py-1.5">
                                     <MenuItem
                                         icon={<GrLogout className="w-4 h-4" />}
                                         label="Log Out"
@@ -621,10 +613,10 @@ const MenuItem = ({ icon, label, onClick, danger = false, badge = null }) => (
         type="button"
         role="menuitem"
         onClick={onClick}
-        className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors ${
+        className={`w-full flex items-center gap-3 px-4 py-2.5 text-md font-semibold text-left transition-colors ${
             danger
-                ? 'text-red-400 hover:text-red-300 hover:bg-red-500/10'
-                : 'text-white/80 hover:text-white hover:bg-white/5'
+                ? 'text-[#9c0303] hover:bg-[#9c0303]/20 transition-all duration-300'
+                : 'text-black hover:bg-black/20 transition-all duration-300'
         }`}
     >
         <span className="shrink-0 w-4 h-4 flex items-center justify-center">
