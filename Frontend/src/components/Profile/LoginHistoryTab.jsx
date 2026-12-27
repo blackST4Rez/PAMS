@@ -48,7 +48,7 @@ const LoginHistoryTab = () => {
 
                             return (
                                 <li key={id} className="relative">
-                                    <span className="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-[#0021b2] border-2 border-white" />
+                                    <span className="absolute -left-6.75 top-1.5 w-3 h-3 rounded-full bg-[#0021b2] border-2 border-white" />
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             <p className="text-base font-semibold text-black">{action}</p>

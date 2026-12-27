@@ -2,14 +2,13 @@ import { useMemo, useState } from 'react';
 import { FaEye, FaCheck } from 'react-icons/fa';
 import Pagination, { useIsMobile } from '../Common/Pagination';
 import { useAuth } from '../Context/AuthContext';
-import { formatNPR } from '../utils/formatCurrency';
+import { formatNPR } from '../Utils/formatCurrency';
 
 const STATUS_TEXT = {
-    AWAITING_REVIEW: 'text-yellow-300',
-    ACTIVE: 'text-green-300',
-    MAINTENANCE: 'text-orange-300',
-    RETIRED: 'text-gray-300',
-    CANCELLED: 'text-red-300',
+    ACTIVE: 'text-[#017d01]',
+    MAINTENANCE: 'text-[#C22D17]',
+    RETIRED: 'text-[#0021b2]',
+    CANCELLED: 'text-[#8e0303]',
 };
 
 const MOBILE_PAGE_SIZE = 3;
@@ -37,8 +36,8 @@ const AssetsTable = ({ assets, onRowClick }) => {
 
     if (assets.length === 0) {
         return (
-            <div className="bg-[#242424] p-4 sm:p-6">
-                <p className="text-white/50 text-sm py-8 text-center">
+            <div className="bg-white py-6">
+                <p className="text-black text-base py-8 text-center">
                     No assets match the current filters.
                 </p>
             </div>
@@ -46,142 +45,158 @@ const AssetsTable = ({ assets, onRowClick }) => {
     }
 
     return (
-        <div className="p-4 sm:p-6">
+        <div>
             {/* ---- Mobile cards ---- */}
             <div className="sm:hidden space-y-3">
                 {paged.map((a) => {
                     const statusClass =
-                        STATUS_TEXT[a.status] ?? 'text-white/60';
+                        STATUS_TEXT[a.status] ?? 'text-black';
 
                     return (
-                        <button
-                            type="button"
+                        <div
                             key={a.id}
-                            onClick={() => onRowClick(a.id)}
-                            className="w-full text-left bg-[#1a1a1a] border border-white/10 p-4 space-y-3 hover:border-white/20 transition-colors"
+                            className="bg-[#ededed] border-l-5 border-[#0021db] p-4 space-y-3"
                         >
-                            {/* Top — code + status */}
-                            <div className="flex items-start justify-between gap-3">
-                                <p className="text-[10px] uppercase tracking-wider text-white/50 truncate">
+                            {/* Top row — code + status */}
+                            <div className="flex items-center justify-between gap-3">
+                                <p className="itext italic text-xs font-mono font-semibold uppercase tracking-wider text-black truncate">
                                     {a.assetCode}
                                 </p>
-                                <span className={`text-xs font-medium shrink-0 ${statusClass}`}>
+                                <span className={`text-sm font-medium shrink-0 ${statusClass}`}>
                                     {a.statusMeta.label}
                                 </span>
                             </div>
 
                             {/* Title */}
-                            <p className="text-sm font-semibold text-white leading-snug">
+                            <p className="text-base font-semibold text-black leading-snug">
                                 {a.title}
                             </p>
 
-                            {/* Fields */}
-                            <div className="grid grid-cols-2 gap-x-4 gap-y-3">
+                            {/* Details grid */}
+                            <div className="grid grid-cols-2 gap-x-4 gap-y-3 pt-1">
                                 <div>
-                                    <p className="text-[10px] uppercase tracking-wider text-white/40 mb-0.5">
+                                    <p className="itext italic text-xs font-semibold uppercase tracking-wider text-black mb-0.5">
                                         Category
                                     </p>
-                                    <p className="text-xs text-white/80 truncate">
+                                    <p className="text-sm text-black truncate">
                                         {a.categoryName}
                                     </p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="text-[10px] uppercase tracking-wider text-white/40 mb-0.5">
+                                    <p className="itext italic text-xs font-semibold uppercase tracking-wider text-black mb-0.5">
                                         Ward
                                     </p>
-                                    <p className="text-xs text-white/80 truncate">
+                                    <p className="text-sm text-black truncate">
                                         {a.wardName}
                                     </p>
                                 </div>
                                 <div className="col-span-2">
-                                    <p className="text-[10px] uppercase tracking-wider text-white/40 mb-0.5">
+                                    <p className="itext italic text-xs font-semibold uppercase tracking-wider text-black mb-0.5">
                                         Acquisition Cost
                                     </p>
-                                    <p className="text-xs text-white/80">
+                                    <p className="text-sm font-medium text-black">
                                         {formatNPR(a.acquisitionCost)}
                                     </p>
                                 </div>
                             </div>
 
-                            {/* Footer */}
-                            <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                                <span className="text-xs text-white/50 inline-flex items-center gap-1.5">
-                                    <FaEye className="w-3 h-3" />
+                            {/* Footer actions */}
+                            <div className="pt-3 border-t border-black/20 flex items-center justify-between gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => onRowClick(a.id)}
+                                    className="inline-flex items-center gap-1.5 text-sm font-medium text-black bg-black/20 px-3 py-2"
+                                >
+                                    <FaEye className="w-4 h-4" />
                                     View details
-                                </span>
+                                </button>
                                 {canApprove && a.status === 'AWAITING_REVIEW' && (
-                                    <span className="text-xs font-medium text-green-400 inline-flex items-center gap-1.5">
-                                        <FaCheck className="w-3 h-3" />
+                                    <button
+                                        type="button"
+                                        onClick={() => onRowClick(a.id)}
+                                        className="inline-flex items-center gap-1.5 text-sm font-medium text-white bg-[#017d01] px-3 py-2"
+                                    >
                                         Ready to review
-                                    </span>
+                                    </button>
                                 )}
                             </div>
-                        </button>
+                        </div>
                     );
                 })}
             </div>
 
             {/* ---- Desktop table ---- */}
             <div className="hidden sm:block overflow-x-auto">
-                <table className="w-full border-collapse">
+                <table className="w-full min-w-225 table-fixed border-collapse">
+                    <colgroup>
+                        <col className="w-[14%]" />
+                        <col className="w-[14%]" />
+                        <col className="w-[14%]" />
+                        <col className="w-[14%]" />
+                        <col className="w-[14%]" />
+                        <col className="w-[14%]" />
+                        <col className="w-[14%]" />
+                    </colgroup>
                     <thead>
                         <tr>
-                            <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Code</th>
-                            <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Title</th>
-                            <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Category</th>
-                            <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Ward</th>
-                            <th className="text-right text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Cost</th>
-                            <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Status</th>
-                            <th className="text-right text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Actions</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Code</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Title</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Category</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Ward</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Cost</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Status</th>
+                            <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {paged.map((a) => (
                             <tr
                                 key={a.id}
-                                className="border-b border-b-[#3a3a3a] hover:bg-white/2 transition-colors cursor-pointer"
+                                className="border-b border-black/30 hover:bg-black/5 transition-colors cursor-pointer"
                                 onClick={() => onRowClick(a.id)}
                             >
-                                <td className="py-3 px-4 text-sm font-medium text-white">
+                                <td className="py-3 px-4 align-middle text-base font-medium text-black">
                                     {a.assetCode}
                                 </td>
-                                <td className="py-3 px-4 text-sm text-white truncate max-w-xs">
+                                <td className="py-3 px-4 align-middle text-base text-black wrap-break-word">
                                     {a.title}
                                 </td>
-                                <td className="py-3 px-4 text-sm text-white/80">
+                                <td className="py-3 px-4 align-middle text-base text-black">
                                     {a.categoryName}
                                 </td>
-                                <td className="py-3 px-4 text-sm text-white/80">
+                                <td className="py-3 px-4 align-middle text-base text-black">
                                     {a.wardName}
                                 </td>
-                                <td className="py-3 px-4 text-sm text-white/80 text-right">
+                                <td className="py-3 px-4 align-middle text-base text-black">
                                     {formatNPR(a.acquisitionCost)}
                                 </td>
-                                <td className="py-3 px-4">
-                                    <span className={`text-xs font-medium ${STATUS_TEXT[a.status] ?? 'text-white/60'}`}>
+                                <td className="py-3 px-4 align-middle">
+                                    <span className={`text-base font-medium ${STATUS_TEXT[a.status] ?? 'text-black'}`}>
                                         {a.statusMeta.label}
                                     </span>
                                 </td>
                                 <td
-                                    className="py-3 px-4 text-right"
+                                    className="py-3 px-4 align-middle"
                                     onClick={(e) => e.stopPropagation()}
                                 >
-                                    <button
-                                        onClick={() => onRowClick(a.id)}
-                                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 text-white/70 hover:text-white hover:bg-white/5 transition-colors"
-                                    >
-                                        <FaEye className="w-3 h-3" />
-                                        View
-                                    </button>
-                                    {canApprove && a.status === 'AWAITING_REVIEW' && (
+                                    <div className="flex items-center gap-2 whitespace-nowrap">
                                         <button
                                             onClick={() => onRowClick(a.id)}
-                                            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 ml-2 text-green-400 hover:bg-green-500/10 transition-colors"
+                                            className="inline-flex items-center gap-1.5 text-base font-medium px-3 py-2 text-black bg-black/20 transition-colors duration-300 ease-in-out"
                                         >
-                                            <FaCheck className="w-3 h-3" />
-                                            Review
+                                            <FaEye className="w-4 h-4" />
+                                            View
                                         </button>
-                                    )}
+                                        {canApprove && a.status === 'AWAITING_REVIEW' && (
+                                            <button
+                                                onClick={() => onRowClick(a.id)}
+                                                className="inline-flex items-center gap-1.5 text-base font-medium px-3 py-2 text-white bg-[#017d01] hover:bg-[#076807] transition-all duration-150 ease-in-out"
+                                            >
+                                                <FaCheck className="w-4 h-4" />
+                                                Review
+                                            </button>
+                                        )}
+                                    </div>
                                 </td>
                             </tr>
                         ))}

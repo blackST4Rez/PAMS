@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast';
+import { IoCloseCircleSharp } from 'react-icons/io5';
 import { useAuth } from '../Context/AuthContext';
 import { useAssets } from '../Context/AssetsContext';
 import { useCategories } from '../Context/CategoriesContext';
@@ -9,25 +10,6 @@ import {
     DEPRECIATION_METHODS,
 } from '../mock/mockAssets';
 
-/*
-  Field schema for text inputs.
-  Selects are rendered explicitly below (category, ward, depreciation method)
-  because they depend on the reference data.
-*/
-const TEXT_FIELDS = [
-    { name: 'title',           label: 'Asset Title',           type: 'text',   fallback: '', required: true,  colSpan: 2 },
-    { name: 'description',     label: 'Description',           type: 'text',   fallback: '', required: false, colSpan: 2 },
-    { name: 'acquisitionDate', label: 'Acquisition Date',      type: 'date',   fallback: '', required: true  },
-    { name: 'acquisitionCost', label: 'Acquisition Cost (NPR)', type: 'number', fallback: '', required: true },
-    { name: 'usefulLifeYears', label: 'Useful Life (years)',   type: 'number', fallback: '' },
-];
-
-const buildInitialForm = () => {
-    const form = {};
-    for (const f of TEXT_FIELDS) form[f.name] = f.fallback;
-    return form;
-};
-
 const RegisterAssetModal = ({ onClose }) => {
     const { user } = useAuth();
     const { addAsset } = useAssets();
@@ -35,7 +17,13 @@ const RegisterAssetModal = ({ onClose }) => {
 
     const categories = allCategories().filter((c) => !c.deactivatedAt);
 
-    const [form, setForm] = useState(buildInitialForm);
+    const [form, setForm] = useState({
+        title: '',
+        description: '',
+        acquisitionDate: '',
+        acquisitionCost: '',
+        usefulLifeYears: '',
+    });
     const [categoryId, setCategoryId] = useState(categories[0]?.id ?? '');
     const [wardId, setWardId] = useState(MOCK_WARDS[0]?.id ?? '');
     const [depreciationMethod, setDepreciationMethod] = useState('STRAIGHT_LINE');
@@ -44,11 +32,6 @@ const RegisterAssetModal = ({ onClose }) => {
     const onChange = (e) =>
         setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-    /*
-      When the user picks a category, prefill the depreciation method
-      and useful life from that category's defaults. They can still
-      override them afterward.
-    */
     const onCategoryChange = (e) => {
         const id = e.target.value;
         setCategoryId(id);
@@ -66,13 +49,14 @@ const RegisterAssetModal = ({ onClose }) => {
     const onSubmit = async (e) => {
         e.preventDefault();
 
-        for (const field of TEXT_FIELDS) {
-            if (field.required && !String(form[field.name] ?? '').trim()) {
-                toast.error(`${field.label} is required`);
-                return;
-            }
+        if (!form.title.trim()) {
+            toast.error('Asset title is required');
+            return;
         }
-
+        if (!form.acquisitionDate) {
+            toast.error('Acquisition date is required');
+            return;
+        }
         const cost = Number(form.acquisitionCost);
         if (!Number.isFinite(cost) || cost <= 0) {
             toast.error('Acquisition cost must be a positive number');
@@ -105,118 +89,182 @@ const RegisterAssetModal = ({ onClose }) => {
     };
 
     return createPortal(
-        <div className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div
+            className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+            onClick={onClose}
+        >
             <div
-                className="bg-[#161616] border border-white/10 w-full max-w-2xl overflow-hidden"
+                className="bg-white border border-black/50 w-full max-w-2xl overflow-hidden rounded-4xl shadow-2xl"
                 style={{
                     maxHeight: '90vh',
                     display: 'grid',
                     gridTemplateRows: 'auto 1fr auto',
                 }}
+                onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between">
-                    <h2 className="text-lg font-semibold text-white">Register New Asset</h2>
+                <div className="px-6 sm:px-8 py-4 border-b border-black/50 flex items-center justify-between">
+                    <div>
+                        <h2 className="text-2xl font-semibold text-black">Register New Asset</h2>
+                        <p className="text-base text-black/70 mt-0.5">
+                            Fill in the asset details below
+                        </p>
+                    </div>
                     <button
                         onClick={onClose}
-                        className="text-white/50 hover:text-white text-2xl leading-none"
+                        className="text-[#ba0000] transition-all duration-300 hover:rotate-90 ease-in-out"
                         aria-label="Close"
                     >
-                        ×
+                        <IoCloseCircleSharp className="w-8 h-8" />
                     </button>
                 </div>
 
-                {/* Form — scrollable middle */}
+                {/* Form body */}
                 <div className="overflow-y-auto hide-scrollbar">
-                    <form onSubmit={onSubmit} id="register-asset-form" className="p-6 space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {/* Text fields */}
-                            {TEXT_FIELDS.map((field) => (
-                                <div
-                                    key={field.name}
-                                    className={field.colSpan === 2 ? 'sm:col-span-2' : ''}
-                                >
-                                    <Field
-                                        label={field.label}
-                                        name={field.name}
-                                        type={field.type}
-                                        value={form[field.name]}
-                                        onChange={onChange}
-                                        required={field.required}
-                                        min={field.type === 'number' ? 0 : undefined}
-                                    />
+                    <form onSubmit={onSubmit} id="register-asset-form" className="px-6 sm:px-8 py-6 space-y-8">
+                        {/* Section 1: Basic Details */}
+                        <section>
+                            <SectionHeading>Basic Details</SectionHeading>
+                            <div className="space-y-4">
+                                <Field
+                                    label="Asset Title"
+                                    name="title"
+                                    value={form.title}
+                                    onChange={onChange}
+                                    placeholder="e.g. Town Hall Building"
+                                    required
+                                />
+                                <Field
+                                    label="Description"
+                                    name="description"
+                                    value={form.description}
+                                    onChange={onChange}
+                                    placeholder="Brief description of the asset"
+                                />
+                            </div>
+                        </section>
+
+                        <div className="h-px bg-black/15" />
+
+                        {/* Section 2: Classification */}
+                        <section>
+                            <SectionHeading>Classification</SectionHeading>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-base font-medium text-black mb-1.5">
+                                        Category
+                                    </label>
+                                    <select
+                                        value={categoryId}
+                                        onChange={onCategoryChange}
+                                        className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2] appearance-none cursor-pointer"
+                                    >
+                                        {categories.map((c) => (
+                                            <option key={c.id} value={c.id} className="bg-white text-black">
+                                                {c.name}
+                                            </option>
+                                        ))}
+                                    </select>
                                 </div>
-                            ))}
-
-                            {/* Category */}
-                            <div>
-                                <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
-                                    Category
-                                </label>
-                                <select
-                                    value={categoryId}
-                                    onChange={onCategoryChange}
-                                    className="w-full px-3 py-2.5 bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#173ef0] appearance-none cursor-pointer"
-                                >
-                                    {categories.map((c) => (
-                                        <option key={c.id} value={c.id} className="bg-[#242424]">
-                                            {c.name}
-                                        </option>
-                                    ))}
-                                </select>
+                                <div>
+                                    <label className="block text-base font-medium text-black mb-1.5">
+                                        Ward
+                                    </label>
+                                    <select
+                                        value={wardId}
+                                        onChange={(e) => setWardId(e.target.value)}
+                                        className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2] appearance-none cursor-pointer"
+                                    >
+                                        {MOCK_WARDS.map((w) => (
+                                            <option key={w.id} value={w.id} className="bg-white text-black">
+                                                {w.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
                             </div>
+                        </section>
 
-                            {/* Ward */}
-                            <div>
-                                <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
-                                    Ward
-                                </label>
-                                <select
-                                    value={wardId}
-                                    onChange={(e) => setWardId(e.target.value)}
-                                    className="w-full px-3 py-2.5 bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#173ef0] appearance-none cursor-pointer"
-                                >
-                                    {MOCK_WARDS.map((w) => (
-                                        <option key={w.id} value={w.id} className="bg-[#242424]">
-                                            {w.name}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
+                        <div className="h-px bg-black/15" />
 
-                            {/* Depreciation method */}
-                            <div className="sm:col-span-2">
-                                <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
-                                    Depreciation Method
-                                </label>
-                                <select
-                                    value={depreciationMethod}
-                                    onChange={(e) => setDepreciationMethod(e.target.value)}
-                                    className="w-full px-3 py-2.5 bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#173ef0] appearance-none cursor-pointer"
-                                >
-                                    {DEPRECIATION_METHODS.map((m) => (
-                                        <option key={m.code} value={m.code} className="bg-[#242424]">
-                                            {m.label}
-                                        </option>
-                                    ))}
-                                </select>
+                        {/* Section 3: Acquisition */}
+                        <section>
+                            <SectionHeading>Acquisition</SectionHeading>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <Field
+                                    label="Acquisition Date"
+                                    name="acquisitionDate"
+                                    type="date"
+                                    value={form.acquisitionDate}
+                                    onChange={onChange}
+                                    required
+                                />
+                                <Field
+                                    label="Acquisition Cost (NPR)"
+                                    name="acquisitionCost"
+                                    type="number"
+                                    value={form.acquisitionCost}
+                                    onChange={onChange}
+                                    placeholder="0"
+                                    min={0}
+                                    required
+                                />
                             </div>
+                        </section>
+
+                        <div className="h-px bg-black/15" />
+
+                        {/* Section 4: Depreciation */}
+                        <section>
+                            <SectionHeading>Depreciation</SectionHeading>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-base font-medium text-black mb-1.5">
+                                        Method
+                                    </label>
+                                    <select
+                                        value={depreciationMethod}
+                                        onChange={(e) => setDepreciationMethod(e.target.value)}
+                                        className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2] appearance-none cursor-pointer"
+                                    >
+                                        {DEPRECIATION_METHODS.map((m) => (
+                                            <option key={m.code} value={m.code} className="bg-white text-black">
+                                                {m.label}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <Field
+                                    label="Useful Life (years)"
+                                    name="usefulLifeYears"
+                                    type="number"
+                                    value={form.usefulLifeYears}
+                                    onChange={onChange}
+                                    placeholder="e.g. 20"
+                                    min={0}
+                                />
+                            </div>
+                        </section>
+
+                        {/* Info note */}
+                        <div className="border-l-[6px] border-l-[#0021b2] bg-black/5 px-4 py-3">
+                            <p className="text-base text-black leading-relaxed">
+                                Newly registered assets start as{' '}
+                                <span className="text-yellow-700 font-semibold">Awaiting Review</span>{' '}
+                                and become{' '}
+                                <span className="text-green-700 font-semibold">Active</span>{' '}
+                                once approved.
+                            </p>
                         </div>
-
-                        {/* Info line about review status */}
-                        <p className="text-xs text-white/50 leading-relaxed">
-                            Newly registered assets start as <span className="text-yellow-300 font-medium">Awaiting Review</span> and
-                            become <span className="text-green-300 font-medium">Active</span> once approved.
-                        </p>
                     </form>
                 </div>
 
-                {/* Footer — pinned, outside the form, submits via form="…" */}
-                <div className="px-6 py-4 border-t border-white/10 flex justify-end gap-3 bg-[#161616]">
+                {/* Footer */}
+                <div className="px-6 sm:px-8 py-4 border-t border-black/50 flex justify-end gap-3 bg-white">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="px-5 py-2.5 text-white/70 font-medium hover:bg-white/5 transition-colors"
+                        className="px-5 py-2.5 text-black border border-black text-base font-medium hover:bg-black/5 transition-colors"
                     >
                         Cancel
                     </button>
@@ -224,7 +272,7 @@ const RegisterAssetModal = ({ onClose }) => {
                         type="submit"
                         form="register-asset-form"
                         disabled={busy}
-                        className="px-5 py-2.5 bg-[#173ef0] text-white font-medium hover:bg-[#0020ad] disabled:opacity-50 transition-colors"
+                        className="px-5 py-2.5 bg-[#0021b2] text-white text-base font-medium hover:bg-[#0020ad] disabled:opacity-50 transition-colors"
                     >
                         {busy ? 'Creating…' : 'Create Asset'}
                     </button>
@@ -235,15 +283,23 @@ const RegisterAssetModal = ({ onClose }) => {
     );
 };
 
-/* Reusable field */
+const SectionHeading = ({ children }) => (
+    <div className="flex items-center gap-2 mb-3">
+        <span className="w-1 h-5 bg-[#0021b2]" />
+        <h3 className="text-base font-semibold text-black uppercase tracking-wider">
+            {children}
+        </h3>
+    </div>
+);
+
 const Field = ({ label, ...props }) => (
     <div>
-        <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
+        <label className="block text-base font-medium text-black mb-1.5">
             {label}
         </label>
         <input
             {...props}
-            className="w-full px-3 py-2.5 bg-white/5 border border-white/10 text-white placeholder-white/40 text-sm focus:outline-none focus:ring-2 focus:ring-[#173ef0]"
+            className="w-full px-3 py-2.5 bg-white border border-black text-black placeholder-black/60 text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2]"
         />
     </div>
 );
