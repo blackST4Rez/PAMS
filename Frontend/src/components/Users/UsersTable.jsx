@@ -398,9 +398,7 @@ const UsersTable = () => {
     );
 };
 
-/* ==================================================================
-   Confirm dialog
-   ================================================================== */
+{/* Dialog Box */}
 
 const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
     const { type, user } = action;

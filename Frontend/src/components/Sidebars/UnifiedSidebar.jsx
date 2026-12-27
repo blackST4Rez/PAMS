@@ -41,9 +41,9 @@ const UnifiedSidebar = () => {
         return () => clearInterval(id);
     }, []);
 
-    /* ---------- Collapsed rail (logo + icons, no text) ---------- */
+    /* ---------- Collapsed rail ---------- */
     const collapsedNav = (
-        <div className="sidebar-shell w-20 shrink-0 bg-white border-r border-black h-screen sticky top-0 flex flex-col overflow-hidden">
+        <div className="sidebar-shell w-20 shrink-0 bg-white border-r border-black/50 h-screen sticky top-0 flex flex-col overflow-hidden">
             <div className="px-3 pb-3 pt-3 lg:pt-4 flex flex-col flex-1 items-center min-h-0">
                 <div className="w-12 h-12 flex items-center justify-center mb-4 shrink-0">
                     <img src={LogoImage} alt="Logo" className="w-11 h-11" />
@@ -73,7 +73,7 @@ const UnifiedSidebar = () => {
         </div>
     );
 
-    /* ---------- Expanded (logo + wordmark + labels) ---------- */
+    /* ---------- Expanded ---------- */
     const expandedNav = (
         <div className="sidebar-shell w-72 shrink-0 bg-white border-r border-black/50 h-screen sticky top-0 flex flex-col overflow-hidden">
             <div className="px-4 pb-4 pt-3 lg:pt-4 flex flex-col flex-1 min-h-0">
@@ -112,7 +112,6 @@ const UnifiedSidebar = () => {
                     })}
                 </nav>
 
-                {/* Bottom-left Nepal Date & Time inside sidebar — aligned with nav text */}
                 <div className="shrink-0 border-t border-white pt-4 mt-2">
                     <p className="fade-label px-6 text-lg font-semibold text-black leading-tight">
                         {nepalDateTime.dateStr}

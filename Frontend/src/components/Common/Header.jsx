@@ -78,7 +78,7 @@ const Header = () => {
 
                 {showAuthButtons && (
                     <div className="flex items-center gap-2 sm:gap-3">
-                        {/* ---------- Desktop: two buttons ---------- */}
+                        {/* Desktop Two Buttons */}
                         <div className="hidden sm:flex items-center gap-3">
                             <Link to="/login">
                                 <button className="flex items-center justify-center bg-[#0021b2] text-white px-6 py-3 font-semibold text-base hover:bg-[#0020ad] transition-colors cursor-pointer">
@@ -92,7 +92,7 @@ const Header = () => {
                             </Link>
                         </div>
 
-                        {/* ---------- Mobile: grid menu + dropdown ---------- */}
+                        {/* Mobile Grid Menu */}
                         <div ref={authMenuRef} className="relative sm:hidden">
                             <button
                                 type="button"

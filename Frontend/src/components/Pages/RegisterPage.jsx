@@ -92,7 +92,7 @@ const RegisterPage = () => {
         />
     );
 
-    /* ============ Submitted state ============ */
+    {/* Submitted state  */}
     if (submitted) {
         return (
             <div className="min-h-screen flex flex-col relative overflow-x-hidden">
@@ -146,7 +146,7 @@ const RegisterPage = () => {
         );
     }
 
-    /* ============ Form state ============ */
+    {/* Form state */}
     return (
         <div className="min-h-screen flex flex-col relative overflow-x-hidden">
             {background}
@@ -199,7 +199,7 @@ const RegisterPage = () => {
                             </div>
                         </div>
 
-                        {/* Row 2: Email & Phone */}
+                        {/* Email & Phone */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label className="block text-sm sm:text-md font-semibold text-black mb-2">
@@ -236,7 +236,7 @@ const RegisterPage = () => {
                             </div>
                         </div>
 
-                        {/* Row 3: Municipality & Ward */}
+                        {/* Municipality & Ward */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label className="block text-sm sm:text-md font-semibold text-black mb-2">
@@ -281,7 +281,7 @@ const RegisterPage = () => {
                             </div>
                         </div>
 
-                        {/* Row 4: Password & Confirm */}
+                        {/* Password & Confirm */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
                                 <label className="block text-sm sm:text-md font-semibold text-black mb-2">

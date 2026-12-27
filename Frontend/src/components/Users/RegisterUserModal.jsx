@@ -4,9 +4,7 @@ import toast from 'react-hot-toast';
 import { FaTimes, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useAuth } from '../Context/AuthContext';
 
-/*
-  Field schema — placeholder text matches the RegisterPage form.
-*/
+{/* Field schema */}
 const TEXT_FIELDS = [
     { name: 'firstName',       label: 'First Name',        type: 'text',     fallback: '', required: true,  placeholder: 'John' },
     { name: 'lastName',        label: 'Last Name',         type: 'text',     fallback: '', required: true,  placeholder: 'Doe' },
@@ -240,7 +238,7 @@ const RegisterUserModal = ({ onClose }) => {
     );
 };
 
-/* Reusable field */
+{/* Reusable field */}
 const Field = ({ label, ...props }) => (
     <div>
         <label className="block text-xs font-medium text-black mb-1.5 uppercase tracking-wider">

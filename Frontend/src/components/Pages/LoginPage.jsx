@@ -45,7 +45,7 @@ const LoginPage = () => {
         />
     );
 
-    /* ---------- Deactivated account screen ---------- */
+    {/* ---------- Deactivated account screen ---------- */}
     if (error && isDeactivated(error)) {
         return (
             <div className="min-h-screen bg-bg-page flex flex-col relative overflow-x-hidden">
@@ -84,7 +84,7 @@ const LoginPage = () => {
         );
     }
 
-    /* ---------- Normal login ---------- */
+    {/* ---------- Normal login ---------- */}
     return (
         <div className="min-h-screen bg-bg-page flex flex-col relative overflow-x-hidden">
             {background}

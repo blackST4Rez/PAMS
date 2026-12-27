@@ -326,9 +326,7 @@ const PendingRegistrationsTable = () => {
     );
 };
 
-/* ==================================================================
-   Confirm dialog
-   ================================================================== */
+{/* Dialog Box */}
 
 const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
     const { type, user } = action;

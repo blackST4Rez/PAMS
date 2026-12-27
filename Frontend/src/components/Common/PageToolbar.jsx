@@ -20,7 +20,7 @@ import { useUi } from '../Context/UiContext';
 import Loader from './Loader';
 import CommandPalette from './CommandPalette';
 
-/* ---------------- helpers ---------------- */
+{/* Helpers */}
 
 const initials = (name) => {
     if (!name) return '?';
@@ -58,7 +58,7 @@ const NOTIF_TYPE_META = {
     error:   { Icon: FaTimesCircle, color: 'text-red-400',      ring: 'bg-red-500/10' },
 };
 
-/* ---------------- component ---------------- */
+{/* component */}
 
 const PageToolbar = () => {
     const {
@@ -215,7 +215,6 @@ const PageToolbar = () => {
                     <FaBars className="w-4 h-4" />
                 </button>
 
-                {/* Desktop toggle: absolute so it doesn't push the search bar */}
                 <button
                     type="button"
                     onClick={toggleSidebar}
