@@ -12,17 +12,41 @@ import Pagination from '../Common/Pagination';
 import { useAuth } from '../Context/AuthContext';
 
 const ROLE_SCHEMA = {
-    SYS_ADMIN: { label: 'System Admin', color: 'text-purple-300' },
-    ASSET_MANAGER: { label: 'Asset Manager', color: 'text-blue-300' },
-    FINANCE_OFFICER: { label: 'Finance Officer', color: 'text-green-300' },
-    FIELD_OFFICER: { label: 'Field Officer', color: 'text-yellow-300' },
-    AUDITOR: { label: 'Auditor', color: 'text-orange-300' },
-    PUBLIC_USER: { label: 'Public User', color: 'text-gray-300' },
+    SYS_ADMIN: { label: 'System Admin', color: 'text-purple-700' },
+    ASSET_MANAGER: { label: 'Asset Manager', color: 'text-blue-700' },
+    FINANCE_OFFICER: { label: 'Finance Officer', color: 'text-green-700' },
+    FIELD_OFFICER: { label: 'Field Officer', color: 'text-yellow-700' },
+    AUDITOR: { label: 'Auditor', color: 'text-orange-700' },
+    PUBLIC_USER: { label: 'Public User', color: 'text-gray-700' },
 };
 
+const ROLE_OPTIONS = Object.entries(ROLE_SCHEMA).map(([code, meta]) => ({
+    code,
+    label: meta.label,
+}));
+
 const STATUS_SCHEMA = {
-    Active: { color: 'bg-[#1a1a1a] text-green-300' },
-    Inactive: { color: 'bg-[#1a1a1a] text-red-400' },
+    Active: { color: 'text-green-700' },
+    Inactive: { color: 'text-red-700' },
+};
+
+const AVATAR_COLORS = [
+    'bg-yellow-500/20',
+    'bg-blue-500/20',
+    'bg-green-500/20',
+    'bg-purple-500/20',
+    'bg-pink-500/20',
+    'bg-indigo-500/20',
+    'bg-orange-500/20',
+    'bg-teal-500/20',
+];
+
+const avatarColorFor = (username = '') => {
+    let hash = 0;
+    for (let i = 0; i < username.length; i++) {
+        hash = (hash * 31 + username.charCodeAt(i)) | 0;
+    }
+    return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
 };
 
 const MOBILE_PAGE_SIZE = 3;
@@ -49,7 +73,6 @@ const UsersTable = () => {
         });
     }, [users, search]);
 
-    /* Responsive page size */
     const pageSize =
         typeof window !== 'undefined' && window.innerWidth < 640
             ? MOBILE_PAGE_SIZE
@@ -114,42 +137,49 @@ const UsersTable = () => {
         }
     };
 
+    const hasUsers = users.length > 0;
+
     return (
-        <div className="p-4 sm:p-6">
+        <div>
             <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-xl font-semibold text-black flex items-center gap-2">
                     Active Users
-                    <span className="ml-2 text-sm font-normal px-2 py-0.5 bg-emerald-400 text-black rounded-full">
-                        {filteredUsers.length}
-                    </span>
+                    {hasUsers && (
+                        <span className="inline-flex items-center justify-center w-7 h-7 text-xs font-semibold bg-emerald-500 text-white rounded-full">
+                            {filteredUsers.length}
+                        </span>
+                    )}
                 </h2>
             </div>
 
-            {/* Search bar */}
-            <div className="relative mb-4">
-                <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white pointer-events-none" />
-                <input
-                    type="text"
-                    value={search}
-                    onChange={handleSearchChange}
-                    placeholder="Search by name, username, or email…"
-                    className="w-full pl-10 pr-10 py-2.5 bg-[#1c1c1c] border border-white/10 text-white placeholder-white/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#173ef0] transition"
-                />
-                {search && (
-                    <button
-                        onClick={clearSearch}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
-                        aria-label="Clear search"
-                    >
-                        <FaTimes className="w-4 h-4" />
-                    </button>
-                )}
-            </div>
+            {hasUsers && (
+                <div className="relative mb-4">
+                    <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-black pointer-events-none" />
+                    <input
+                        type="text"
+                        value={search}
+                        onChange={handleSearchChange}
+                        placeholder="Search by name, username, or email…"
+                        className="w-full pl-10 pr-10 py-3 bg-white border border-black text-black placeholder-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition"
+                    />
+                    {search && (
+                        <button
+                            onClick={clearSearch}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-black hover:text-black/70 transition-colors"
+                            aria-label="Clear search"
+                        >
+                            <FaTimes className="w-4 h-4" />
+                        </button>
+                    )}
+                </div>
+            )}
 
             {filteredUsers.length === 0 ? (
-                <p className="text-white/50 text-sm py-8 text-center">
-                    {search ? 'No users match your search.' : 'No users yet.'}
-                </p>
+                <div className="border-l-[6px] border-l-[#0021b2] bg-white py-8 px-4 flex items-center justify-center">
+                    <p className="text-black text-base text-center">
+                        {search ? 'No users match your search.' : 'No users yet.'}
+                    </p>
+                </div>
             ) : (
                 <>
                     {/* Mobile cards */}
@@ -162,7 +192,7 @@ const UsersTable = () => {
                             return (
                                 <div
                                     key={u.username}
-                                    className="bg-[#1a1a1a] border border-white/10 p-4 space-y-4"
+                                    className="bg-white border border-black p-4 space-y-4"
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex items-center gap-3 min-w-0">
@@ -170,24 +200,26 @@ const UsersTable = () => {
                                                 <img
                                                     src={u.avatar}
                                                     alt=""
-                                                    className="w-11 h-11 object-cover shrink-0"
+                                                    className="w-12 h-12 object-cover shrink-0"
                                                 />
                                             ) : (
-                                                <div className="w-11 h-11 bg-[#173ef0]/20 flex items-center justify-center text-[#7c8cff] text-base font-bold shrink-0">
+                                                <div
+                                                    className={`w-12 h-12 ${avatarColorFor(u.username)} flex items-center justify-center text-black text-lg font-bold shrink-0`}
+                                                >
                                                     {(u.fullName || u.username).charAt(0).toUpperCase()}
                                                 </div>
                                             )}
                                             <div className="min-w-0">
-                                                <p className="text-sm font-semibold text-white truncate">
+                                                <p className="text-base font-semibold text-black wrap-break-word">
                                                     {u.fullName}
                                                 </p>
-                                                <p className="text-xs text-white/50 truncate">
+                                                <p className="text-sm text-black wrap-break-word">
                                                     @{u.username}
                                                 </p>
                                             </div>
                                         </div>
                                         <span
-                                            className={`text-xs font-medium px-2.5 py-1 shrink-0 ${statusMeta.color}`}
+                                            className={`text-sm font-medium shrink-0 ${statusMeta.color}`}
                                         >
                                             {u.status}
                                         </span>
@@ -195,46 +227,49 @@ const UsersTable = () => {
 
                                     <div className="grid grid-cols-2 gap-x-4 gap-y-3">
                                         <div className="col-span-2">
-                                            <p className="text-[10px] uppercase tracking-wider text-white/40 mb-0.5">
-                                                Contact
+                                            <p className="text-xs uppercase tracking-wider text-black mb-0.5">
+                                                Email
                                             </p>
-                                            <p className="text-xs text-white/80 truncate">
+                                            <p className="text-sm text-black break-all">
                                                 {u.email}
                                             </p>
-                                            {u.phone && (
-                                                <p className="text-xs text-white/50 truncate">
-                                                    {u.phone}
-                                                </p>
-                                            )}
                                         </div>
                                         <div className="col-span-2">
-                                            <p className="text-[10px] uppercase tracking-wider text-white/40 mb-1">
+                                            <p className="text-xs uppercase tracking-wider text-black mb-0.5">
+                                                Contact
+                                            </p>
+                                            <p className="text-sm text-black break-all">
+                                                {u.phone || '—'}
+                                            </p>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <p className="text-xs uppercase tracking-wider text-black mb-1">
                                                 Role
                                             </p>
                                             <select
                                                 value={roleCode}
                                                 onChange={(e) => handleRoleChange(u.username, e.target.value)}
-                                                className={`w-full text-xs font-medium px-2.5 py-1.5 bg-[#242424] border border-white/10 cursor-pointer ${roleMeta.color}`}
+                                                className={`w-full text-sm font-medium px-3 py-2.5 bg-white border border-black cursor-pointer ${roleMeta.color}`}
                                             >
-                                                {Object.entries(ROLE_SCHEMA).map(([code, meta]) => (
-                                                    <option key={code} value={code} className="bg-[#242424] text-white">
-                                                        {meta.label}
+                                                {ROLE_OPTIONS.map((opt) => (
+                                                    <option key={opt.code} value={opt.code} className="bg-white text-black">
+                                                        {opt.label}
                                                     </option>
                                                 ))}
                                             </select>
                                         </div>
                                     </div>
 
-                                    <div className="pt-3 border-t border-white/5 flex justify-end gap-2">
+                                    <div className="pt-3 border-t border-black/20 flex justify-end gap-2">
                                         <button
                                             onClick={() => askToggleStatus(u)}
-                                            className="text-xs font-medium px-3 py-2 text-white/80 bg-white/5 hover:bg-white/10 transition-colors"
+                                            className="w-28 text-sm font-medium px-3.5 py-2.5 text-black bg-white border border-black hover:bg-black/5 transition-colors inline-flex items-center justify-center gap-1.5"
                                         >
                                             {u.status === 'Active' ? 'Deactivate' : 'Activate'}
                                         </button>
                                         <button
                                             onClick={() => askDelete(u)}
-                                            className="text-xs font-medium px-3 py-2 text-red-400 bg-red-500/10 hover:bg-red-500/20 transition-colors"
+                                            className="w-28 text-sm font-medium px-3.5 py-2.5 text-white bg-[#8e0303] hover:bg-[#740b0b] transition-all duration-150 ease-in-out inline-flex items-center justify-center gap-1.5"
                                         >
                                             Delete
                                         </button>
@@ -246,14 +281,16 @@ const UsersTable = () => {
 
                     {/* Desktop table */}
                     <div className="hidden sm:block overflow-x-auto">
-                        <table className="w-full border-collapse">
+                        <table className="w-full min-w-225 border-collapse">
                             <thead>
                                 <tr>
-                                    <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">User</th>
-                                    <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Contact</th>
-                                    <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Role</th>
-                                    <th className="text-left text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Status</th>
-                                    <th className="text-right text-xs font-semibold text-white/60 uppercase tracking-wider pb-3 px-4">Actions</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">User</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Username</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Email</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Contact</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Role</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Status</th>
+                                    <th className="text-left text-sm font-semibold text-black uppercase tracking-wider pb-3 px-4">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -263,61 +300,81 @@ const UsersTable = () => {
                                     const statusMeta = STATUS_SCHEMA[u.status] ?? STATUS_SCHEMA.Active;
 
                                     return (
-                                        <tr key={u.username} className="border-b border-b-[#3a3a3a]">
-                                            <td className="py-3 px-4">
+                                        <tr key={u.username} className="border-b border-black/30">
+                                            <td className="py-3 px-4 align-middle">
                                                 <div className="flex items-center gap-3">
                                                     {u.avatar ? (
                                                         <img
                                                             src={u.avatar}
                                                             alt=""
-                                                            className="w-9 h-9 object-cover"
+                                                            className="w-10 h-10 object-cover shrink-0"
                                                         />
                                                     ) : (
-                                                        <div className="w-9 h-9 bg-[#173ef0]/20 flex items-center justify-center text-[#7c8cff] text-sm font-bold">
+                                                        <div
+                                                            className={`w-10 h-10 ${avatarColorFor(u.username)} flex items-center justify-center text-black text-base font-bold shrink-0`}
+                                                        >
                                                             {(u.fullName || u.username).charAt(0).toUpperCase()}
                                                         </div>
                                                     )}
-                                                    <div>
-                                                        <p className="text-sm font-medium text-white">{u.fullName}</p>
-                                                        <p className="text-xs text-white/40">@{u.username}</p>
-                                                    </div>
+                                                    <p className="text-base font-medium text-black wrap-break-word">
+                                                        {u.fullName}
+                                                    </p>
                                                 </div>
                                             </td>
-                                            <td className="py-3 px-4">
-                                                <p className="text-sm text-white/80">{u.email}</p>
-                                                {u.phone && <p className="text-xs text-white/40">{u.phone}</p>}
+
+                                            <td className="py-3 px-4 align-middle">
+                                                <p className="text-base text-black wrap-break-word">
+                                                    @{u.username}
+                                                </p>
                                             </td>
-                                            <td className="py-3 px-4">
+
+                                            <td className="py-3 px-4 align-middle">
+                                                <p className="text-base text-black break-all">
+                                                    {u.email}
+                                                </p>
+                                            </td>
+
+                                            <td className="py-3 px-4 align-middle">
+                                                <p className="text-base text-black break-all">
+                                                    {u.phone || '—'}
+                                                </p>
+                                            </td>
+
+                                            <td className="py-3 px-4 align-middle">
                                                 <select
                                                     value={roleCode}
                                                     onChange={(e) => handleRoleChange(u.username, e.target.value)}
-                                                    className={`text-xs font-medium px-2.5 py-1 bg-transparent border border-white/10 cursor-pointer ${roleMeta.color}`}
+                                                    className={`text-sm font-medium px-3 py-2 bg-white border border-black cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0021b2] ${roleMeta.color}`}
                                                 >
-                                                    {Object.entries(ROLE_SCHEMA).map(([code, meta]) => (
-                                                        <option key={code} value={code} className="bg-[#242424] text-white">
-                                                            {meta.label}
+                                                    {ROLE_OPTIONS.map((opt) => (
+                                                        <option key={opt.code} value={opt.code} className="bg-white text-black">
+                                                            {opt.label}
                                                         </option>
                                                     ))}
                                                 </select>
                                             </td>
-                                            <td className="py-3 px-4">
-                                                <span className={`text-xs font-medium px-2.5 py-1 ${statusMeta.color}`}>
+
+                                            <td className="py-3 px-4 align-middle">
+                                                <span className={`text-sm font-medium ${statusMeta.color}`}>
                                                     {u.status}
                                                 </span>
                                             </td>
-                                            <td className="py-3 px-4 text-right whitespace-nowrap">
-                                                <button
-                                                    onClick={() => askToggleStatus(u)}
-                                                    className="text-xs font-medium px-3 py-1.5 mr-2 text-white/70 hover:text-white hover:bg-white/5 transition-colors"
-                                                >
-                                                    {u.status === 'Active' ? 'Deactivate' : 'Activate'}
-                                                </button>
-                                                <button
-                                                    onClick={() => askDelete(u)}
-                                                    className="text-xs font-medium px-3 py-1.5 text-red-500 hover:text-red-600 hover:bg-red-500/10 transition-colors"
-                                                >
-                                                    Delete
-                                                </button>
+
+                                            <td className="py-3 px-4 align-middle text-left">
+                                                <div className="flex items-center gap-2">
+                                                    <button
+                                                        onClick={() => askToggleStatus(u)}
+                                                        className="w-28 inline-flex items-center justify-center gap-1.5 text-sm font-medium px-3 py-2 text-black bg-white border border-black hover:bg-black/5 transition-colors"
+                                                    >
+                                                        {u.status === 'Active' ? 'Deactivate' : 'Activate'}
+                                                    </button>
+                                                    <button
+                                                        onClick={() => askDelete(u)}
+                                                        className="w-28 inline-flex items-center justify-center gap-1.5 text-sm font-medium px-3 py-2 text-white bg-[#8e0303] hover:bg-[#740b0b] transition-all duration-150 ease-in-out"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     );
@@ -342,7 +399,7 @@ const UsersTable = () => {
 };
 
 /* ==================================================================
-   Confirm dialog — asset drawer theme
+   Confirm dialog
    ================================================================== */
 
 const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
@@ -356,7 +413,7 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, deactivate',
             confirmClass: 'bg-yellow-600 hover:bg-yellow-700 text-white',
             accentBar: 'bg-yellow-500',
-            iconBorder: 'border-yellow-500/30 text-yellow-400',
+            iconBorder: 'border-yellow-500/30 text-yellow-600',
             icon: <FaBan className="w-5 h-5" />,
         },
         activate: {
@@ -366,7 +423,7 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, activate',
             confirmClass: 'bg-green-600 hover:bg-green-700 text-white',
             accentBar: 'bg-green-500',
-            iconBorder: 'border-green-500/30 text-green-400',
+            iconBorder: 'border-green-500/30 text-green-600',
             icon: <FaPlay className="w-5 h-5" />,
         },
         delete: {
@@ -376,18 +433,18 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, delete',
             confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
             accentBar: 'bg-red-500',
-            iconBorder: 'border-red-500/30 text-red-400',
+            iconBorder: 'border-red-500/30 text-red-600',
             icon: <FaTrash className="w-5 h-5" />,
         },
     }[type];
 
     return createPortal(
         <div
-            className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
             onClick={onCancel}
         >
             <div
-                className="bg-[#161616] border border-white/10 w-full max-w-md shadow-2xl"
+                className="bg-white border border-black w-full max-w-md shadow-2xl rounded-4xl overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className={`h-0.5 w-full ${config.accentBar}`} />
@@ -402,18 +459,18 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
                     </div>
 
                     <div className="text-center mb-6">
-                        <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mb-2">
+                        <p className="text-sm font-mono uppercase tracking-normal text-black mb-2">
                             {config.eyebrow}
                         </p>
-                        <h2 className="text-xl font-semibold text-white leading-snug tracking-tight">
+                        <h2 className="text-2xl font-semibold text-black leading-snug tracking-tight">
                             {config.title}
                         </h2>
-                        <p className="text-sm text-white/60 mt-3 leading-relaxed max-w-xs mx-auto">
+                        <p className="text-base text-black mt-3 leading-relaxed max-w-xs mx-auto">
                             {config.subtitle}
                         </p>
                     </div>
 
-                    <div className="border border-white/5 bg-white/2 divide-y divide-white/5">
+                    <div className="border border-black/20 bg-white divide-y divide-black/10">
                         <MetadataRow label="Username" value={`@${user.username}`} />
                         <MetadataRow label="Email" value={user.email || '—'} />
                         <MetadataRow
@@ -427,18 +484,18 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
                     </div>
                 </div>
 
-                <div className="border-t border-white/10 px-6 sm:px-8 py-4 flex gap-3">
+                <div className="border-t border-black/20 px-6 sm:px-8 py-4 flex gap-3">
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="flex-1 px-5 py-2.5 text-sm font-medium text-white/70 border border-white/10 hover:bg-white/5 hover:text-white transition-colors"
+                        className="flex-1 px-5 py-2.5 text-base font-medium text-black border border-black hover:bg-black/5 transition-colors"
                     >
                         Cancel
                     </button>
                     <button
                         type="button"
                         onClick={onConfirm}
-                        className={`flex-1 px-5 py-2.5 text-sm font-medium transition-colors ${config.confirmClass}`}
+                        className={`flex-1 px-5 py-2.5 text-base font-medium transition-colors ${config.confirmClass}`}
                     >
                         {config.confirmLabel}
                     </button>
@@ -451,10 +508,10 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
 
 const MetadataRow = ({ label, value }) => (
     <div className="flex items-center justify-between gap-4 px-4 py-3">
-        <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-white/40">
+        <span className="text-sm font-mono uppercase tracking-normal text-black">
             {label}
         </span>
-        <span className="text-sm text-white font-medium truncate">
+        <span className="text-base text-black font-medium truncate">
             {value}
         </span>
     </div>
