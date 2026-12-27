@@ -199,7 +199,7 @@ const PageToolbar = () => {
                 className="
                     fixed top-0 left-0 right-0 z-40
                     lg:relative lg:top-auto lg:left-auto lg:right-auto lg:z-auto
-                    bg-[#1a1a1a] border-b border-white/10 lg:border-0 lg:bg-transparent
+                    bg-white border-b border-black/10 lg:border-0 lg:bg-transparent
                     px-4 sm:px-6 lg:px-0
                     py-3.5 lg:py-0
                     lg:mb-4
@@ -210,7 +210,7 @@ const PageToolbar = () => {
                     type="button"
                     onClick={openMenu}
                     aria-label="Open menu"
-                    className="lg:hidden shrink-0 flex items-center justify-center w-9 h-9 text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                    className="lg:hidden shrink-0 flex items-center justify-center w-9 h-9 text-black hover:bg-black/5 transition-colors"
                 >
                     <FaBars className="w-4 h-4" />
                 </button>
@@ -278,7 +278,7 @@ const PageToolbar = () => {
                         >
                             <GoInbox className="w-5 h-5" />
                             {unreadCount > 0 && (
-                                <span className="absolute top-0.5 right-0.5 min-w-4 h-4 px-1 flex items-center justify-center text-[10px] font-semibold bg-[#173ef0] text-white rounded-full ring-2 ring-[#1a1a1a] lg:ring-transparent">
+                                <span className="absolute top-0.5 right-0.5 min-w-4 h-4 px-1 flex items-center justify-center text-[10px] font-semibold bg-[#0021b2] text-white rounded-full ring-2 ring-white lg:ring-transparent">
                                     {unreadCount > 9 ? '9+' : unreadCount}
                                 </span>
                             )}
@@ -307,8 +307,8 @@ const PageToolbar = () => {
                                                 Notifications
                                             </h3>
                                             {unreadCount > 0 && (
-                                                <span className="shrink-0 text-md font-semibold uppercase tracking-wider px-1.5 py-0.5 bg-[#0021b2] text-black rounded">
-                                                    {unreadCount} new
+                                                <span className="shrink-0 inline-flex items-center justify-center min-w-5 h-5 px-1.5 text-sm font-semibold uppercase tracking-wider bg-[#0021b2] text-white rounded-full">
+                                                    {unreadCount}
                                                 </span>
                                             )}
                                         </div>
@@ -359,8 +359,8 @@ const PageToolbar = () => {
                                 <div className="flex-1 overflow-y-auto hide-scrollbar divide-y divide-white/5">
                                     {visibleNotifs.length === 0 ? (
                                         <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
-                                            <div className="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center mb-3">
-                                                <GrNotification className="w-5 h-5 text-black/80" />
+                                            <div className="w-12 h-12 rounded-full bg-[#0021b2] flex items-center justify-center mb-3">
+                                                <GrNotification className="w-5 h-5 text-white" />
                                             </div>
                                             <p className="text-md font-medium text-black">
                                                 {notifFilter === 'unread'

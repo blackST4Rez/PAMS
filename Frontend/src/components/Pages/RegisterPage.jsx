@@ -95,27 +95,27 @@ const RegisterPage = () => {
     /* ============ Submitted state ============ */
     if (submitted) {
         return (
-            <div className="h-screen flex flex-col relative overflow-hidden">
+            <div className="min-h-screen flex flex-col relative overflow-x-hidden">
                 {background}
                 <Header />
 
-                <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-6">
-                    <h2 className="itext text-7xl text-white text-center mb-4 ">
+                <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+                    <h2 className="itext text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white text-center mb-4 ">
                         Registration Submitted
                     </h2>
 
                     <div className="relative max-w-lg w-full p-6 sm:p-8 text-center">
                         <BiCheckCircle className="w-12 h-12 sm:w-14 sm:h-14 text-[#0cf556] mx-auto mb-3" />
-                        <p className="text-black text-lg leading-relaxed mb-4">
+                        <p className="text-base sm:text-lg text-black leading-relaxed mb-4">
                             Your registration is pending approval. An administrator
                             will review your request and assign your role.
                         </p>
 
                         <div className="p-3 mb-4">
-                            <p className="itext text-4xl text-[#00ff51] mb-3 text-center">
+                            <p className="itext text-3xl sm:text-4xl text-[#00ff51] mb-3 text-center">
                                 What happens next ?
                             </p>
-                            <ul className="space-y-1.5 text-md text-black font-semibold text-left inline-block">
+                            <ul className="space-y-1.5 text-sm sm:text-md text-black font-semibold text-left inline-block">
                                 <li className="flex items-start gap-3">
                                     <span className="text-black shrink-0 mt-0.5">•</span>
                                     <span>An admin reviews your request in the Users panel</span>
@@ -133,7 +133,7 @@ const RegisterPage = () => {
 
                         <Link
                             to="/login"
-                            className="inline-flex items-center gap-2 text-black font-semibold hover:text-[#0021b2] text-md hover:underline"
+                            className="inline-flex items-center gap-2 text-black font-semibold hover:text-[#0021b2] text-sm sm:text-md hover:underline"
                         >
                             <GrLogout className="w-4 h-4" />
                             Back to Sign In
@@ -148,16 +148,16 @@ const RegisterPage = () => {
 
     /* ============ Form state ============ */
     return (
-        <div className="h-screen flex flex-col relative overflow-hidden">
+        <div className="min-h-screen flex flex-col relative overflow-x-hidden">
             {background}
             <Header />
 
-            <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-3">
-                <h2 className="itext text-7xl text-white text-center mb-2">
+            <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+                <h2 className="itext text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white text-center mb-2">
                     Create Account
                 </h2>
 
-                <p className="text-black text-xl text-center mb-3">
+                <p className="text-base sm:text-lg md:text-xl text-black text-center mb-3">
                     Register to request access
                 </p>
 
@@ -165,7 +165,7 @@ const RegisterPage = () => {
                     <form className="space-y-3 sm:space-y-4" onSubmit={onSubmit}>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     First Name
                                 </label>
                                 <div className="relative">
@@ -176,13 +176,13 @@ const RegisterPage = () => {
                                         value={form.firstName}
                                         onChange={onChange}
                                         placeholder="John"
-                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
+                                        className="w-full pl-10 pr-3 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Last Name
                                 </label>
                                 <div className="relative">
@@ -193,7 +193,7 @@ const RegisterPage = () => {
                                         value={form.lastName}
                                         onChange={onChange}
                                         placeholder="Doe"
-                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
+                                        className="w-full pl-10 pr-3 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                 </div>
                             </div>
@@ -202,7 +202,7 @@ const RegisterPage = () => {
                         {/* Row 2: Email & Phone */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Email Address
                                 </label>
                                 <div className="relative">
@@ -213,13 +213,13 @@ const RegisterPage = () => {
                                         value={form.email}
                                         onChange={onChange}
                                         placeholder="John.Doe@gaurishankar.gov.np"
-                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
+                                        className="w-full pl-10 pr-3 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Phone Number
                                 </label>
                                 <div className="relative">
@@ -230,7 +230,7 @@ const RegisterPage = () => {
                                         value={form.phone}
                                         onChange={onChange}
                                         placeholder="9801234567"
-                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
+                                        className="w-full pl-10 pr-3 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                 </div>
                             </div>
@@ -239,7 +239,7 @@ const RegisterPage = () => {
                         {/* Row 3: Municipality & Ward */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Municipality
                                 </label>
                                 <div className="relative">
@@ -251,13 +251,13 @@ const RegisterPage = () => {
                                         tabIndex={-1}
                                         onFocus={(e) => e.target.blur()}
                                         readOnly
-                                        className="w-full pl-10 pr-3 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none transition-colors cursor-not-allowed select-none"
+                                        className="w-full pl-10 pr-3 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none transition-colors cursor-not-allowed select-none"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Ward
                                 </label>
                                 <div className="relative">
@@ -266,7 +266,7 @@ const RegisterPage = () => {
                                         name="ward"
                                         value={form.ward}
                                         onChange={onChange}
-                                        className="w-full pl-10 pr-10 py-2.5 bg-white/50 border border-black text-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors appearance-none cursor-pointer"
+                                        className="w-full pl-10 pr-10 py-2.5 text-base bg-white/50 border border-black text-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors appearance-none cursor-pointer"
                                     >
                                         {WARD_OPTIONS.map((w) => (
                                             <option key={w} value={w} className="bg-[#242424] text-white">
@@ -284,7 +284,7 @@ const RegisterPage = () => {
                         {/* Row 4: Password & Confirm */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Password
                                 </label>
                                 <div className="relative">
@@ -295,7 +295,7 @@ const RegisterPage = () => {
                                         value={form.password}
                                         onChange={onChange}
                                         placeholder="Create a strong password"
-                                        className="w-full pl-10 pr-11 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
+                                        className="w-full pl-10 pr-11 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                     <button
                                         type="button"
@@ -314,7 +314,7 @@ const RegisterPage = () => {
                             </div>
 
                             <div>
-                                <label className="block text-md font-semibold text-black mb-2">
+                                <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                     Confirm Password
                                 </label>
                                 <div className="relative">
@@ -325,7 +325,7 @@ const RegisterPage = () => {
                                         value={form.confirmPassword}
                                         onChange={onChange}
                                         placeholder="Confirm your password"
-                                        className="w-full pl-10 pr-11 py-2.5 bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
+                                        className="w-full pl-10 pr-11 py-2.5 text-base bg-white/50 border border-black text-black placeholder-black focus:outline-none focus:ring-2 focus:ring-[#0021b2] transition-colors"
                                     />
                                     <button
                                         type="button"
@@ -353,7 +353,7 @@ const RegisterPage = () => {
                                 onChange={onChange}
                                 className="mt-0.5 h-4 w-4 text-[#0021b2] focus:ring-[#0021b2] focus:ring-offset-0 shrink-0"
                             />
-                            <label className="block text-md text-black leading-snug">
+                            <label className="block text-sm sm:text-md text-black leading-snug">
                                 I agree to the{' '}
                                 <Link to="#" className="text-[#0021b2] hover:underline">
                                     Terms &amp; Conditions
@@ -379,7 +379,7 @@ const RegisterPage = () => {
                     </form>
 
                     <div className="mt-3 text-center">
-                        <p className="text-black text-md font-semibold">
+                        <p className="text-black text-sm sm:text-md font-semibold">
                             Already have an account?{' '}
                             <Link
                                 to="/login"

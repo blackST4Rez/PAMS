@@ -255,17 +255,17 @@ const CommandPalette = ({ open, onClose }) => {
 
     return createPortal(
         <div
-            className="fixed inset-0 z-9999 flex items-start justify-center pt-[10vh] px-4 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-9999 flex items-start justify-center pt-[10vh] px-4 bg-black/50 backdrop-blur-sm"
             onClick={onClose}
         >
             <div
-                className="bg-[#161616] border border-white/10 w-full max-w-2xl shadow-2xl fade-slide-in flex flex-col max-h-[70vh]"
+                className="bg-white border border-black/50 w-full max-w-2xl shadow-2xl fade-slide-in flex flex-col max-h-[70vh] overflow-hidden rounded-4xl"
                 style={{ transformOrigin: 'top center' }}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Search input */}
-                <div className="flex items-center gap-3 px-4 sm:px-5 border-b border-white/10 shrink-0">
-                    <FaSearch className="w-4 h-4 text-white shrink-0" />
+                <div className="flex items-center gap-3 px-4 sm:px-5 border-b border-black/50 shrink-0">
+                    <FaSearch className="w-5 h-5 text-black shrink-0" />
                     <input
                         ref={inputRef}
                         type="text"
@@ -276,7 +276,7 @@ const CommandPalette = ({ open, onClose }) => {
                         }}
                         onKeyDown={onKeyDown}
                         placeholder="Search assets, users, approvals…"
-                        className="flex-1 py-4 bg-transparent text-white placeholder-white/40 text-base focus:outline-none"
+                        className="flex-1 py-4 bg-transparent text-black placeholder-black text-lg focus:outline-none"
                     />
                     {query && (
                         <button
@@ -286,13 +286,13 @@ const CommandPalette = ({ open, onClose }) => {
                                 setActiveIndex(0);
                                 inputRef.current?.focus();
                             }}
-                            className="shrink-0 p-1 text-white/40 hover:text-white transition-colors"
+                            className="shrink-0 p-1 text-black/60 hover:text-black transition-colors"
                             aria-label="Clear"
                         >
-                            <FaTimes className="w-3.5 h-3.5" />
+                            <FaTimes className="w-4 h-4" />
                         </button>
                     )}
-                    <kbd className="shrink-0 hidden sm:inline-block text-[10px] font-mono text-white/40 border border-white/10 px-1.5 py-0.5">
+                    <kbd className="shrink-0 hidden sm:inline-block text-xs font-mono text-black border border-black px-1.5 py-0.5">
                         Esc
                     </kbd>
                 </div>
@@ -304,7 +304,7 @@ const CommandPalette = ({ open, onClose }) => {
                 >
                     {flat.length === 0 ? (
                         <div className="py-16 text-center">
-                            <p className="text-sm text-white/40">
+                            <p className="text-base text-gray-600">
                                 {query
                                     ? `No results for "${query}"`
                                     : 'Start typing to search…'}
@@ -314,13 +314,9 @@ const CommandPalette = ({ open, onClose }) => {
                         <div className="py-2">
                             {grouped.map((group) => (
                                 <div key={group.key} className="mb-1 last:mb-0">
-                                    {/*
-                                      Group header — bigger, white text and
-                                      icon, perfectly vertically centered.
-                                    */}
                                     <div className="px-5 pt-4 pb-2 flex items-center gap-2.5">
-                                        <group.Icon className="w-4 h-4 text-white shrink-0" />
-                                        <p className="text-sm font-semibold text-white tracking-wide leading-none">
+                                        <group.Icon className="w-5 h-5 text-[#0021b2] shrink-0" />
+                                        <p className="text-lg font-semibold text-black tracking-wide leading-none">
                                             {group.label}
                                         </p>
                                     </div>
@@ -340,18 +336,18 @@ const CommandPalette = ({ open, onClose }) => {
                                                     navigate(item.path);
                                                     onClose();
                                                 }}
-                                                className={`w-full text-left py-2.5 pl-4.5 pr-5 flex items-center gap-3 transition-colors border-l-2 ${
+                                                className={`w-full text-left py-3 pl-4.5 pr-5 flex items-center gap-3 transition-colors border-l-2 ${
                                                     isActive
-                                                        ? 'bg-[#173ef0]/15 border-[#173ef0]'
+                                                        ? 'bg-[#0021b2]/10 border-[#0021b2]'
                                                         : 'border-transparent'
                                                 }`}
                                             >
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-sm font-medium text-white truncate">
+                                                    <p className="text-base font-bold text-black truncate">
                                                         {item.label}
                                                     </p>
                                                     {item.sub && (
-                                                        <p className="text-xs text-white/50 truncate mt-0.5">
+                                                        <p className="text-sm font-normal text-gray-600 truncate mt-0.5">
                                                             {item.sub}
                                                         </p>
                                                     )}
@@ -365,24 +361,24 @@ const CommandPalette = ({ open, onClose }) => {
                     )}
                 </div>
 
-                {/* Footer — bigger text and icons */}
-                <div className="border-t border-white/10 px-5 py-3.5 flex items-center justify-between shrink-0">
-                    <div className="flex items-center gap-4 text-sm text-white/60">
+                {/* Footer */}
+                <div className="border-t border-black/50 px-5 py-3.5 flex items-center justify-between shrink-0 rounded-b-4xl">
+                    <div className="flex items-center gap-4 text-base text-black">
                         <span className="inline-flex items-center gap-2">
-                            <kbd className="text-sm font-mono text-white/70 border border-white/15 px-2 py-0.5 leading-none">
+                            <kbd className="text-base font-mono text-black border border-black px-2 py-0.5 leading-none">
                                 ↑↓
                             </kbd>
                             navigate
                         </span>
                         <span className="inline-flex items-center gap-2">
-                            <kbd className="text-sm font-mono text-white/70 border border-white/15 px-2 py-0.5 leading-none">
+                            <kbd className="text-base font-mono text-black border border-black px-2 py-0.5 leading-none">
                                 ↵
                             </kbd>
                             open
                         </span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-white/60">
-                        <kbd className="text-sm font-mono text-white/70 border border-white/15 px-2 py-0.5 leading-none">
+                    <div className="flex items-center gap-2 text-base text-black">
+                        <kbd className="text-base font-mono text-black border border-black px-2 py-0.5 leading-none">
                             Esc
                         </kbd>
                         close

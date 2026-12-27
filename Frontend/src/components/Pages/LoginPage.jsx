@@ -48,12 +48,12 @@ const LoginPage = () => {
     /* ---------- Deactivated account screen ---------- */
     if (error && isDeactivated(error)) {
         return (
-            <div className="min-h-screen bg-bg-page flex flex-col relative">
+            <div className="min-h-screen bg-bg-page flex flex-col relative overflow-x-hidden">
                 {background}
                 <Header />
 
                 <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
-                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold italic text-red-400 text-center drop-shadow-md mb-6">
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold italic text-red-400 text-center drop-shadow-md mb-6">
                         Account Deactivated
                     </h2>
 
@@ -86,23 +86,23 @@ const LoginPage = () => {
 
     /* ---------- Normal login ---------- */
     return (
-        <div className="min-h-screen bg-bg-page flex flex-col relative">
+        <div className="min-h-screen bg-bg-page flex flex-col relative overflow-x-hidden">
             {background}
             <Header />
 
-            <div className="flex-1 flex flex-col items-center justify-center px-4">
-                <h2 className="itext text-7xl text-black text-center mb-2">
+            <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-10">
+                <h2 className="itext text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-black text-center mb-2">
                     Welcome Back
                 </h2>
 
-                <p className="text-xl text-black text-center mb-3">
+                <p className="text-base sm:text-lg md:text-xl text-black text-center mb-3">
                     Manage Your Assets
                 </p>
 
                 <div className="relative max-w-md w-full bg-bg-panel p-4 sm:p-6 lg:p-8">
                     <form className="space-y-4" onSubmit={onSubmit}>
                         <div>
-                            <label className="block text-md font-semibold text-black mb-2">
+                            <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                 Username
                             </label>
                             <div className="relative">
@@ -111,13 +111,13 @@ const LoginPage = () => {
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
                                     placeholder="Username"
-                                    className="w-full pl-10 pr-3 py-3 bg-white/50 border border-black text-black placeholder-black focus:ring focus:ring-[#0021b2] focus:outline-none transition-colors"
+                                    className="w-full pl-10 pr-3 py-3 text-base bg-white/50 border border-black text-black placeholder-black focus:ring focus:ring-[#0021b2] focus:outline-none transition-colors"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="block text-md font-semibold text-black mb-2">
+                            <label className="block text-sm sm:text-md font-semibold text-black mb-2">
                                 Password
                             </label>
                             <div className="relative">
@@ -127,7 +127,7 @@ const LoginPage = () => {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Password"
-                                    className="w-full pl-10 pr-11 py-3 bg-white/50 border border-black text-black placeholder-black focus:ring focus:ring-[#0021b2] focus:outline-none transition-colors"
+                                    className="w-full pl-10 pr-11 py-3 text-base bg-white/50 border border-black text-black placeholder-black focus:ring focus:ring-[#0021b2] focus:outline-none transition-colors"
                                 />
                                 <button
                                     type="button"
@@ -166,11 +166,11 @@ const LoginPage = () => {
                     </form>
 
                     <div className="mt-6 text-center">
-                        <p className="font-semibold text-md sm:text-base">
+                        <p className="font-semibold text-sm sm:text-base">
                             Don't have an account ?{' '}
                             <Link
                                 to="/register"
-                                className="font-semibold text-md hover:text-[#0021b2] hover:underline"
+                                className="font-semibold text-sm sm:text-base hover:text-[#0021b2] hover:underline"
                             >
                                 Sign up
                             </Link>

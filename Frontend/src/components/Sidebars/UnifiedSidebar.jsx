@@ -1,8 +1,28 @@
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import * as Fa from 'react-icons/fa';
 import LogoImage from '../../assets/Logo.svg';
 import { useAuth } from '../Context/AuthContext';
 import { useUi } from '../Context/UiContext';
+
+const formatNepalDateTime = () => {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB', {
+        timeZone: 'Asia/Kathmandu',
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+    });
+    const timeStr = now.toLocaleTimeString('en-GB', {
+        timeZone: 'Asia/Kathmandu',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true,
+    });
+    return { dateStr, timeStr };
+};
 
 const UnifiedSidebar = () => {
     const { menu } = useAuth();
@@ -11,6 +31,15 @@ const UnifiedSidebar = () => {
         closeMenu,
         sidebarCollapsed,
     } = useUi();
+
+    const [nepalDateTime, setNepalDateTime] = useState(formatNepalDateTime);
+
+    useEffect(() => {
+        const id = setInterval(() => {
+            setNepalDateTime(formatNepalDateTime());
+        }, 1000);
+        return () => clearInterval(id);
+    }, []);
 
     /* ---------- Collapsed rail (logo + icons, no text) ---------- */
     const collapsedNav = (
@@ -31,7 +60,7 @@ const UnifiedSidebar = () => {
                                 title={item.label}
                                 className={({ isActive }) =>
                                     `group relative w-12 h-12 flex items-center justify-center transition-colors ease-in-out duration-150 shrink-0 ${isActive ? 'text-black' : 'text-black hover:text-black'
-                                    } before:content-[''] before:absolute before:left-0 before:top-0 before:h-full before:w-[5px] before:bg-[#0021b2] before:scale-y-0 before:origin-center before:transition-transform before:duration-200 ${isActive ? 'before:scale-y-100' : 'hover:before:scale-y-100'
+                                    } before:content-[''] before:absolute before:left-0 before:top-0 before:h-full before:w-1.25 before:bg-[#0021b2] before:scale-y-0 before:origin-center before:transition-transform before:duration-200 ${isActive ? 'before:scale-y-100' : 'hover:before:scale-y-100'
                                     }`
                                 }
                             >
@@ -72,16 +101,26 @@ const UnifiedSidebar = () => {
                                     `group relative w-full flex items-center gap-3 px-4 py-3 transition-colors ease-in-out duration-150 font-semibold ${isActive
                                         ? 'text-black'
                                         : 'text-black hover:text-black'
-                                    } before:content-[''] before:absolute before:left-0 before:top-0 before:h-full before:w-[5px] before:bg-[#0021b2] before:scale-y-0 before:origin-center before:transition-transform before:duration-200 ${isActive ? 'before:scale-y-100' : 'hover:before:scale-y-100'
+                                    } before:content-[''] before:absolute before:left-0 before:top-0 before:h-full before:w-1.25 before:bg-[#0021b2] before:scale-y-0 before:origin-center before:transition-transform before:duration-200 ${isActive ? 'before:scale-y-100' : 'hover:before:scale-y-100'
                                     }`
                                 }
                             >
                                 <Icon className="sidebar-icon w-5 h-5 shrink-0" />
-                                <span className="truncate">{item.label}</span>
+                                <span className="truncate fade-label">{item.label}</span>
                             </NavLink>
                         );
                     })}
                 </nav>
+
+                {/* Bottom-left Nepal Date & Time inside sidebar — aligned with nav text */}
+                <div className="shrink-0 border-t border-white pt-4 mt-2">
+                    <p className="fade-label px-6 text-lg font-semibold text-black leading-tight">
+                        {nepalDateTime.dateStr}
+                    </p>
+                    <p className="fade-label px-6 text-lg font-semibold text-[#0021b2] leading-tight mt-1">
+                        {nepalDateTime.timeStr}
+                    </p>
+                </div>
             </div>
         </div>
     );
