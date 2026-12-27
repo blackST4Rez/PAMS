@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { GrNotification } from "react-icons/gr";
-import { useNavigate } from 'react-router-dom';
 import {
     FaCheck,
     FaCheckCircle,
@@ -11,10 +10,10 @@ import {
 import { useAuth } from '../Context/AuthContext';
 
 const NOTIF_TYPE_META = {
-    success: { Icon: FaCheckCircle, color: 'text-emerald-400', ring: 'bg-emerald-500/10' },
-    info:    { Icon: FaInfoCircle,  color: 'text-[#7c8cff]',    ring: 'bg-[#173ef0]/10' },
-    warning: { Icon: FaExclamationTriangle, color: 'text-yellow-400', ring: 'bg-yellow-500/10' },
-    error:   { Icon: FaTimesCircle, color: 'text-red-400',      ring: 'bg-red-500/10' },
+    success: { Icon: FaCheckCircle, color: 'text-emerald-700', ring: 'bg-emerald-500/10' },
+    info:    { Icon: FaInfoCircle,  color: 'text-[#0021b2]',   ring: 'bg-[#0021b2]/10' },
+    warning: { Icon: FaExclamationTriangle, color: 'text-yellow-700', ring: 'bg-yellow-500/10' },
+    error:   { Icon: FaTimesCircle, color: 'text-red-700',     ring: 'bg-red-500/10' },
 };
 
 const fmtDateTime = (iso) => {
@@ -39,81 +38,67 @@ const NotificationsTab = () => {
         markAllNotificationsRead,
         unreadCount,
     } = useAuth();
-    const navigate = useNavigate();
 
-    const [filter, setFilter] = useState('all'); // 'all' | 'unread'
+    const [filter, setFilter] = useState('all');
 
     const visible = filter === 'unread'
         ? notifications.filter((n) => !n.read)
         : notifications;
 
     return (
-        <div className="p-6">
-            {/* Header */}
-            <div className="flex items-center justify-between mb-4 border-l-5 border-l-[#173ef0] px-6 flex-wrap gap-3">
-                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                    Notifications
-                    {unreadCount > 0 && (
-                        <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">
-                            {unreadCount} new
-                        </span>
-                    )}
-                </h2>
+        <div className="bg-white">
+            <div className="border-l-5 border-l-[#0021b2] pl-4 mb-4 flex items-center gap-2 flex-wrap">
+                <h2 className="text-xl font-semibold text-black">Notifications</h2>
+                {unreadCount > 0 && (
+                    <span className="text-sm bg-red-500 text-white px-2.5 py-0.5 rounded-full">
+                        {unreadCount} new
+                    </span>
+                )}
                 {unreadCount > 0 && (
                     <button
                         onClick={markAllNotificationsRead}
-                        className="flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors"
+                        className="ml-auto flex items-center gap-1.5 text-base font-medium text-black hover:text-[#0021b2] transition-colors"
                     >
-                        <FaCheck className="w-3.5 h-3.5" />
+                        <FaCheck className="w-4 h-4" />
                         Mark all read
                     </button>
                 )}
             </div>
 
-            {/* Filter tabs */}
-            <div className="flex items-center gap-1 p-0.5 bg-white/5 border border-white/10 mb-4 mx-6 max-w-xs">
+            <div className="flex items-center gap-1 p-0.5 bg-white border border-black mb-4 max-w-xs">
                 <button
                     type="button"
                     onClick={() => setFilter('all')}
-                    className={`flex-1 text-xs font-medium py-1.5 transition-colors ${
+                    className={`flex-1 text-sm font-medium py-2 transition-colors ${
                         filter === 'all'
-                            ? 'bg-white/10 text-white'
-                            : 'text-white/60 hover:text-white'
+                            ? 'bg-[#0021b2] text-white'
+                            : 'text-black hover:bg-black/5'
                     }`}
                 >
-                    All
-                    <span className="ml-1 text-white/40">
-                        ({notifications.length})
-                    </span>
+                    All <span className="ml-1">({notifications.length})</span>
                 </button>
                 <button
                     type="button"
                     onClick={() => setFilter('unread')}
-                    className={`flex-1 text-xs font-medium py-1.5 transition-colors ${
+                    className={`flex-1 text-sm font-medium py-2 transition-colors ${
                         filter === 'unread'
-                            ? 'bg-white/10 text-white'
-                            : 'text-white/60 hover:text-white'
+                            ? 'bg-[#0021b2] text-white'
+                            : 'text-black hover:bg-black/5'
                     }`}
                 >
-                    Unread
-                    <span className="ml-1 text-white/40">
-                        ({unreadCount})
-                    </span>
+                    Unread <span className="ml-1">({unreadCount})</span>
                 </button>
             </div>
 
-            {/* Body */}
             {visible.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-                    <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mb-4">
-                        <GrNotification className="w-6 h-6 text-white/30" />
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                    <div className="w-14 h-14 rounded-full bg-[#0021b2] flex items-center justify-center mb-4">
+                        <GrNotification className="w-6 h-6 text-white" />
                     </div>
-                    <p className="text-sm font-medium text-white/70">
-                        {filter === 'unread'
-                            ? 'All caught up'
-                            : 'No notifications yet'}
+                    <p className="text-base font-medium text-black">
+                        {filter === 'unread' ? 'All caught up' : 'No notifications yet'}
                     </p>
-                    <p className="text-xs text-white/40 mt-1.5 leading-relaxed max-w-xs">
+                    <p className="text-sm text-black mt-1.5 leading-relaxed max-w-xs">
                         {filter === 'unread'
                             ? 'You have no unread notifications.'
                             : 'Updates about your requests will appear here.'}
@@ -122,8 +107,7 @@ const NotificationsTab = () => {
             ) : (
                 <div className="space-y-2">
                     {visible.map((n) => {
-                        const meta =
-                            NOTIF_TYPE_META[n.type] ?? NOTIF_TYPE_META.info;
+                        const meta = NOTIF_TYPE_META[n.type] ?? NOTIF_TYPE_META.info;
                         const { Icon, color, ring } = meta;
                         return (
                             <div
@@ -131,35 +115,29 @@ const NotificationsTab = () => {
                                 onClick={() => markNotificationRead(n.id)}
                                 className={`flex items-start gap-3 p-3.5 cursor-pointer transition-colors ${
                                     n.read
-                                        ? 'bg-white/5 hover:bg-white/10'
-                                        : 'bg-[#173ef0]/10 border border-[#173ef0]/30 hover:bg-[#173ef0]/15'
+                                        ? 'bg-white border border-black/20 hover:bg-black/5'
+                                        : 'bg-[#0021b2]/10 border border-[#0021b2]/30 hover:bg-[#0021b2]/15'
                                 }`}
                             >
-                                <div className={`mt-0.5 shrink-0 w-8 h-8 flex items-center justify-center rounded ${ring}`}>
-                                    <Icon className={`w-4 h-4 ${color}`} />
+                                <div className={`mt-0.5 shrink-0 w-9 h-9 flex items-center justify-center rounded ${ring}`}>
+                                    <Icon className={`w-5 h-5 ${color}`} />
                                 </div>
 
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-start justify-between gap-3">
-                                        <p
-                                            className={`text-sm leading-snug ${
-                                                n.read
-                                                    ? 'font-normal text-white/80'
-                                                    : 'font-semibold text-white'
-                                            }`}
-                                        >
+                                        <p className={`text-base leading-snug ${n.read ? 'font-normal text-black' : 'font-semibold text-black'}`}>
                                             {n.title}
                                         </p>
                                         {!n.read && (
-                                            <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#173ef0]" />
+                                            <span className="shrink-0 mt-1.5 w-2 h-2 rounded-full bg-[#0021b2]" />
                                         )}
                                     </div>
                                     {n.body && (
-                                        <p className="text-xs text-white/60 mt-1 leading-snug">
+                                        <p className="text-sm text-black mt-1 leading-snug">
                                             {n.body}
                                         </p>
                                     )}
-                                    <p className="text-[10px] font-mono text-white/40 uppercase tracking-wider mt-1.5">
+                                    <p className="text-xs font-mono text-black/70 uppercase tracking-wider mt-1.5">
                                         {fmtDateTime(n.createdAt)}
                                     </p>
                                 </div>

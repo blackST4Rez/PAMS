@@ -296,8 +296,7 @@ const PageToolbar = () => {
                                     w-[calc(100vw-2rem)] sm:w-96
                                     bg-white border border-black/50 shadow-2xl z-2000
                                     flex flex-col
-                                    max-h-[calc(100vh-6rem)]
-                                    sm:max-h-128
+                                    max-h-[60vh] sm:max-h-128
                                 "
                             >
                                 <div className="shrink-0 px-4 sm:px-5 pt-4 pb-3 border-b border-black/50">
@@ -356,7 +355,7 @@ const PageToolbar = () => {
                                     </div>
                                 </div>
 
-                                <div className="flex-1 overflow-y-auto hide-scrollbar divide-y divide-white/5">
+                                <div className="flex-1 overflow-y-auto hide-scrollbar divide-y divide-white/5 max-h-96">
                                     {visibleNotifs.length === 0 ? (
                                         <div className="flex flex-col items-center justify-center py-14 px-6 text-center">
                                             <div className="w-12 h-12 rounded-full bg-[#0021b2] flex items-center justify-center mb-3">
@@ -492,7 +491,7 @@ const PageToolbar = () => {
                                             )}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="itext text-lg font-semibold text-black truncate">
+                                            <p className="text-lg font-semibold text-black truncate">
                                                 {user?.fullName || user?.username}
                                             </p>
                                             <p className="text-sm font-semibold text-black truncate mt-0.5">
@@ -502,7 +501,7 @@ const PageToolbar = () => {
                                     </div>
 
                                     <div className="mt-3 flex items-center gap-2 flex-wrap">
-                                        <span className="inline-flex items-center text-sm font-semibold bg-[#0021b2] rounded px-2 py-0.5 text-white">
+                                        <span className="inline-flex items-center text-sm font-semibold bg-[#0021b2] rounded-xl px-2 py-0.5 text-white">
                                             {user?.roles?.[0]?.replace(/_/g, ' ') || 'User'}
                                         </span>
                                         {user?.roles?.length > 1 && (
@@ -552,11 +551,6 @@ const PageToolbar = () => {
                                             label="Notifications"
                                             badge={unreadCount > 0 ? unreadCount : null}
                                             onClick={goToNotificationsTab}
-                                        />
-                                        <MenuItem
-                                            icon={<GrTransaction className="w-4 h-4 text-black" />}
-                                            label="Login History"
-                                            onClick={() => goToProfileTab('history')}
                                         />
                                     </div>
                                 )}

@@ -33,7 +33,9 @@ const DashboardPage = () => {
                     </div>
                 </div>
 
-                <Footer />
+                <div className="border-t border-black/50">
+                    <Footer />
+                </div>
             </div>
         </div>
     );
