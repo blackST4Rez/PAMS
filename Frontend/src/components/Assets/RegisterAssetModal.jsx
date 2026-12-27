@@ -122,7 +122,7 @@ const RegisterAssetModal = ({ onClose }) => {
                 {/* Form body */}
                 <div className="overflow-y-auto hide-scrollbar">
                     <form onSubmit={onSubmit} id="register-asset-form" className="px-6 sm:px-8 py-6 space-y-8">
-                        {/* Section 1: Basic Details */}
+                        {/* Basic Details */}
                         <section>
                             <SectionHeading>Basic Details</SectionHeading>
                             <div className="space-y-4">
@@ -146,7 +146,7 @@ const RegisterAssetModal = ({ onClose }) => {
 
                         <div className="h-px bg-black/15" />
 
-                        {/* Section 2: Classification */}
+                        {/* Classification */}
                         <section>
                             <SectionHeading>Classification</SectionHeading>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -187,7 +187,7 @@ const RegisterAssetModal = ({ onClose }) => {
 
                         <div className="h-px bg-black/15" />
 
-                        {/* Section 3: Acquisition */}
+                        {/* Acquisition */}
                         <section>
                             <SectionHeading>Acquisition</SectionHeading>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -214,7 +214,7 @@ const RegisterAssetModal = ({ onClose }) => {
 
                         <div className="h-px bg-black/15" />
 
-                        {/* Section 4: Depreciation */}
+                        {/* Depreciation */}
                         <section>
                             <SectionHeading>Depreciation</SectionHeading>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

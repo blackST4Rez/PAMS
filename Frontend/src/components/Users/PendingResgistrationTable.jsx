@@ -326,7 +326,7 @@ const PendingRegistrationsTable = () => {
     );
 };
 
-{/* Dialog Box */}
+{/* Confirm dialog — icon without border well */}
 
 const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
     const { type, user } = action;
@@ -341,8 +341,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, approve',
             confirmClass: 'bg-green-600 hover:bg-green-700 text-white',
             accentBar: 'bg-green-500',
-            iconBorder: 'border-green-500/30 text-green-600',
-            icon: <FaCheck className="w-5 h-5" />,
+            icon: <FaCheck className="w-10 h-10 text-green-600" />,
         }
         : {
             eyebrow: 'Reject Registration',
@@ -352,8 +351,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, reject',
             confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
             accentBar: 'bg-red-500',
-            iconBorder: 'border-red-500/30 text-red-600',
-            icon: <FaTimes className="w-5 h-5" />,
+            icon: <FaTimes className="w-10 h-10 text-red-600" />,
         };
 
     return createPortal(
@@ -369,11 +367,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
 
                 <div className="px-6 sm:px-8 pt-8 pb-6">
                     <div className="flex justify-center mb-5">
-                        <div
-                            className={`w-12 h-12 flex items-center justify-center border ${config.iconBorder}`}
-                        >
-                            {config.icon}
-                        </div>
+                        {config.icon}
                     </div>
 
                     <div className="text-center mb-6">

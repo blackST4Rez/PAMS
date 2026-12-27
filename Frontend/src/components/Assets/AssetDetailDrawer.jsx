@@ -198,7 +198,7 @@ const AssetDetailDrawer = ({ assetId, onClose }) => {
                     </button>
                 </div>
 
-                {/* ============ Body (scrollable) ============ */}
+                {/* Body*/}
                 <div className="overflow-y-auto hide-scrollbar">
                     <div className="px-6 sm:px-8 py-6">
                         {mode === 'view' && (
@@ -278,7 +278,7 @@ const AssetDetailDrawer = ({ assetId, onClose }) => {
                     </div>
                 </div>
 
-                {/* ============ Footer ============ */}
+                {/* Footer */}
                 {mode === 'view' && (
                     <div className="px-6 sm:px-8 py-4 border-t border-black/50 flex flex-wrap justify-end gap-3 bg-white">
                         {canDelete && !isDeleted && (
@@ -353,7 +353,7 @@ const AssetDetailDrawer = ({ assetId, onClose }) => {
     );
 };
 
-/* ---------------- sub-components ---------------- */
+{/* sub-components */}
 
 const SectionHeading = ({ children }) => (
     <div className="flex items-center gap-2 mb-3">
@@ -495,7 +495,7 @@ const Field = ({ label, ...props }) => (
     </div>
 );
 
-/* ---------------- confirm dialogs ---------------- */
+{/* confirm dialogs */}
 
 const DeleteConfirm = ({ asset, busy, onCancel, onConfirm }) => {
     return createPortal(

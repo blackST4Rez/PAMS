@@ -398,8 +398,7 @@ const UsersTable = () => {
     );
 };
 
-{/* Dialog Box */}
-
+{/* Confirm dialog — icon without border well */ }
 const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
     const { type, user } = action;
 
@@ -411,8 +410,7 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, deactivate',
             confirmClass: 'bg-yellow-600 hover:bg-yellow-700 text-white',
             accentBar: 'bg-yellow-500',
-            iconBorder: 'border-yellow-500/30 text-yellow-600',
-            icon: <FaBan className="w-5 h-5" />,
+            icon: <FaBan className="w-10 h-10 text-yellow-600" />,
         },
         activate: {
             eyebrow: 'Activate User',
@@ -421,8 +419,7 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, activate',
             confirmClass: 'bg-green-600 hover:bg-green-700 text-white',
             accentBar: 'bg-green-500',
-            iconBorder: 'border-green-500/30 text-green-600',
-            icon: <FaPlay className="w-5 h-5" />,
+            icon: <FaPlay className="w-10 h-10 text-green-600" />,
         },
         delete: {
             eyebrow: 'Delete User',
@@ -431,8 +428,7 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
             confirmLabel: 'Yes, delete',
             confirmClass: 'bg-red-600 hover:bg-red-700 text-white',
             accentBar: 'bg-red-500',
-            iconBorder: 'border-red-500/30 text-red-600',
-            icon: <FaTrash className="w-5 h-5" />,
+            icon: <FaTrash className="w-10 h-10 text-red-600" />,
         },
     }[type];
 
@@ -449,11 +445,7 @@ const ConfirmDialog = ({ action, onCancel, onConfirm }) => {
 
                 <div className="px-6 sm:px-8 pt-8 pb-6">
                     <div className="flex justify-center mb-5">
-                        <div
-                            className={`w-12 h-12 flex items-center justify-center border ${config.iconBorder}`}
-                        >
-                            {config.icon}
-                        </div>
+                        {config.icon}
                     </div>
 
                     <div className="text-center mb-6">

@@ -46,7 +46,7 @@ const AssetsTable = ({ assets, onRowClick }) => {
 
     return (
         <div>
-            {/* ---- Mobile cards ---- */}
+            {/* Mobile cards */}
             <div className="sm:hidden space-y-3">
                 {paged.map((a) => {
                     const statusClass =
@@ -125,7 +125,7 @@ const AssetsTable = ({ assets, onRowClick }) => {
                 })}
             </div>
 
-            {/* ---- Desktop table ---- */}
+            {/* Desktop table */}
             <div className="hidden sm:block overflow-x-auto">
                 <table className="w-full min-w-225 table-fixed border-collapse">
                     <colgroup>
