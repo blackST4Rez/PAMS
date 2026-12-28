@@ -151,75 +151,103 @@ const PendingRegistrationsTable = () => {
                 </div>
             ) : (
                 <>
+                    {/* Mobile cards */}
                     <div className="sm:hidden space-y-3">
                         {paged.map((p) => (
                             <div
                                 key={p.id}
-                                className="bg-white border border-black p-4 space-y-4"
+                                className="bg-[#e2e2e2] border-l-5 border-[#0021db] p-4 space-y-3"
                             >
-                                <div className="flex items-center gap-3">
-                                    <div
-                                        className={`w-12 h-12 rounded-full ${avatarColorFor(p.username)} flex items-center justify-center text-black text-lg font-bold shrink-0`}
-                                    >
-                                        {(p.fullName || p.username).charAt(0).toUpperCase()}
-                                    </div>
-                                    <div className="min-w-0">
-                                        <p className="text-base font-semibold text-black wrap-break-word">{p.fullName}</p>
-                                        <p className="text-sm text-black wrap-break-word">@{p.username}</p>
+                                {/* Identity header */}
+                                <div className="flex items-center justify-between gap-3">
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <div
+                                            className={`w-11 h-11 rounded-full ${avatarColorFor(p.username)} flex items-center justify-center text-black text-base font-bold shrink-0`}
+                                        >
+                                            {(p.fullName || p.username).charAt(0).toUpperCase()}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <p className="text-base font-semibold text-black leading-snug truncate">
+                                                {p.fullName}
+                                            </p>
+                                            <p className="text-sm text-black truncate">
+                                                @{p.username}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-                                    <div className="col-span-2">
-                                        <p className="text-xs uppercase tracking-wider text-black mb-0.5">Email</p>
-                                        <p className="text-sm text-black break-all">{p.email}</p>
+                                {/* Divider */}
+                                <div className="border-t border-black/20" />
+                                <div className="space-y-3">
+                                    <div className="flex items-start justify-between gap-4">
+                                        <span className="text-sm text-black shrink-0">
+                                            Email
+                                        </span>
+                                        <span className="text-sm text-black break-all text-right font-medium">
+                                            {p.email}
+                                        </span>
                                     </div>
-                                    <div className="col-span-2">
-                                        <p className="text-xs uppercase tracking-wider text-black mb-0.5">Contact</p>
-                                        <p className="text-sm text-black break-all">{p.phone || '—'}</p>
+
+                                    <div className="flex items-start justify-between gap-4">
+                                        <span className="text-sm text-black shrink-0">
+                                            Contact
+                                        </span>
+                                        <span className="text-sm text-black text-right font-medium">
+                                            {p.phone || '—'}
+                                        </span>
                                     </div>
-                                    <div>
-                                        <p className="text-xs uppercase tracking-wider text-black mb-0.5">Ward</p>
-                                        <p className="text-sm text-black">{p.ward || '—'}</p>
+
+                                    <div className="flex items-center justify-between gap-4">
+                                        <span className="text-sm text-black shrink-0">
+                                            Ward
+                                        </span>
+                                        <span className="text-sm text-black text-right font-medium">
+                                            {p.ward || '—'}
+                                        </span>
                                     </div>
-                                    <div>
-                                        <p className="text-xs uppercase tracking-wider text-black mb-0.5">Requested</p>
-                                        <p className="text-sm text-black/60">
+
+                                    <div className="flex items-center justify-between gap-4">
+                                        <span className="text-sm text-black shrink-0">
+                                            Requested
+                                        </span>
+                                        <span className="text-sm text-black text-right">
                                             {p.requestedAt
                                                 ? new Date(p.requestedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
                                                 : '—'}
-                                        </p>
+                                        </span>
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-4">
+                                        <span className="text-sm text-black shrink-0">
+                                            Assign Role
+                                        </span>
+                                        <select
+                                            value={roleSelections[p.username] ?? 'PUBLIC_USER'}
+                                            onChange={(e) => setRole(p.username, e.target.value)}
+                                            className="text-sm font-medium px-3 py-2 bg-white border border-black text-black cursor-pointer min-w-0 flex-1 max-w-52"
+                                        >
+                                            {ROLE_OPTIONS.map((opt) => (
+                                                <option key={opt.code} value={opt.code} className="bg-white text-black">
+                                                    {opt.label}
+                                                </option>
+                                            ))}
+                                        </select>
                                     </div>
                                 </div>
 
-                                <div>
-                                    <p className="text-xs uppercase tracking-wider text-black mb-1">Assign Role</p>
-                                    <select
-                                        value={roleSelections[p.username] ?? 'PUBLIC_USER'}
-                                        onChange={(e) => setRole(p.username, e.target.value)}
-                                        className="w-full text-sm font-medium px-3 py-2.5 bg-white border border-black text-black cursor-pointer"
-                                    >
-                                        {ROLE_OPTIONS.map((opt) => (
-                                            <option key={opt.code} value={opt.code} className="bg-white text-black">
-                                                {opt.label}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-
-                                <div className="pt-3 border-t border-black/20 flex justify-end gap-2">
+                                {/* Footer actions */}
+                                <div className="pt-3 border-t border-black/20 flex items-center justify-between gap-2">
                                     <button
                                         onClick={() => askApprove(p)}
-                                        className="w-28 text-sm font-medium px-3.5 py-2.5 text-green-700 bg-green-500/10 hover:bg-green-500/20 transition-colors inline-flex items-center justify-center gap-1.5"
+                                        className="inline-flex items-center gap-1.5 text-sm font-medium text-white bg-[#017d01] hover:bg-[#076807] px-3 py-2 transition-all duration-150 ease-in-out"
                                     >
-                                        <FaCheck className="w-4 h-4" />
                                         Approve
                                     </button>
                                     <button
                                         onClick={() => askReject(p)}
-                                        className="w-28 text-sm font-medium px-3.5 py-2.5 text-red-700 bg-red-500/10 hover:bg-red-500/20 transition-colors inline-flex items-center justify-center gap-1.5"
+                                        className="inline-flex items-center gap-1.5 text-sm font-medium text-white bg-[#8e0303] hover:bg-[#740b0b] px-3 py-2 transition-all duration-150 ease-in-out"
                                     >
-                                        <FaTimes className="w-4 h-4" />
                                         Reject
                                     </button>
                                 </div>
@@ -227,6 +255,7 @@ const PendingRegistrationsTable = () => {
                         ))}
                     </div>
 
+                    {/* Desktop table */}
                     <div className="hidden sm:block overflow-x-auto">
                         <table className="w-full min-w-225 border-collapse">
                             <thead>
@@ -242,7 +271,7 @@ const PendingRegistrationsTable = () => {
                             </thead>
                             <tbody>
                                 {paged.map((p) => (
-                                    <tr key={p.id} className="border-b border-black/30">
+                                    <tr key={p.id} className="border-b border-black/50">
                                         <td className="py-3 px-4 align-middle">
                                             <div className="flex items-center gap-3">
                                                 <div
@@ -326,7 +355,7 @@ const PendingRegistrationsTable = () => {
     );
 };
 
-{/* Confirm dialog — icon without border well */}
+{/* Confirm dialog */}
 
 const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
     const { type, user } = action;
@@ -360,7 +389,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
             onClick={onCancel}
         >
             <div
-                className="bg-white border border-black w-full max-w-md shadow-2xl rounded-4xl overflow-hidden"
+                className="bg-white border border-black/50 w-full max-w-md shadow-2xl rounded-4xl overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className={`h-0.5 w-full ${config.accentBar}`} />
@@ -374,7 +403,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
                         <p className="text-sm font-mono uppercase tracking-normal text-black mb-2">
                             {config.eyebrow}
                         </p>
-                        <h2 className="text-2xl font-semibold text-black leading-snug tracking-tight">
+                        <h2 className="text-2xl font-semibold text-black leading-snug tracking-tight wrap-break-words">
                             {config.title}
                         </h2>
                         <p className="text-base text-black mt-3 leading-relaxed max-w-xs mx-auto">
@@ -382,7 +411,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
                         </p>
                     </div>
 
-                    <div className="border border-black/20 bg-white divide-y divide-black/10">
+                    <div className="border border-black/50 bg-white divide-y divide-black/50">
                         <MetadataRow label="Username" value={`@${user.username}`} />
                         <MetadataRow label="Email" value={user.email || '—'} />
                         <MetadataRow label="Ward" value={user.ward || '—'} />
@@ -395,7 +424,7 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
                     </div>
                 </div>
 
-                <div className="border-t border-black/20 px-6 sm:px-8 py-4 flex gap-3">
+                <div className="border-t border-black/50 px-6 sm:px-8 py-4 flex gap-3">
                     <button
                         type="button"
                         onClick={onCancel}
@@ -419,10 +448,10 @@ const ConfirmDialog = ({ action, selectedRole, onCancel, onConfirm }) => {
 
 const MetadataRow = ({ label, value }) => (
     <div className="flex items-center justify-between gap-4 px-4 py-3">
-        <span className="text-sm font-mono uppercase tracking-normal text-black">
+        <span className="text-sm font-mono uppercase tracking-normal text-black shrink-0">
             {label}
         </span>
-        <span className="text-base text-black font-medium truncate">
+        <span className="text-base text-black font-medium truncate text-right">
             {value}
         </span>
     </div>

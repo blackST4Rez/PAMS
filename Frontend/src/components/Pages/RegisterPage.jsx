@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { GrLogout } from 'react-icons/gr';
+import { Link, useNavigate } from 'react-router-dom';
 import {
     BiUser, BiEnvelope, BiLock, BiArrowFromLeft, BiPhone, BiMapPin,
     BiCheckCircle,
 } from 'react-icons/bi';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { IoArrowBackOutline } from 'react-icons/io5';
 import toast from 'react-hot-toast';
 import Header from '../Common/Header';
 import Footer from '../Common/Footer';
@@ -19,6 +19,7 @@ const WARD_OPTIONS = [
 
 const RegisterPage = () => {
     const { submitRegistration } = useAuth();
+    const navigate = useNavigate();
     const [submitted, setSubmitted] = useState(false);
     const [busy, setBusy] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -92,7 +93,7 @@ const RegisterPage = () => {
         />
     );
 
-    {/* Submitted state  */}
+    {/* Submitted state */}
     if (submitted) {
         return (
             <div className="min-h-screen flex flex-col relative overflow-x-hidden">
@@ -100,7 +101,7 @@ const RegisterPage = () => {
                 <Header />
 
                 <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-                    <h2 className="itext text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white text-center mb-4 ">
+                    <h2 className="itext text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white text-center mb-4">
                         Registration Submitted
                     </h2>
 
@@ -131,13 +132,17 @@ const RegisterPage = () => {
                             </ul>
                         </div>
 
-                        <Link
-                            to="/login"
-                            className="inline-flex items-center gap-2 text-black font-semibold hover:text-[#0021b2] text-sm sm:text-md hover:underline"
-                        >
-                            <GrLogout className="w-4 h-4" />
-                            Back to Sign In
-                        </Link>
+                        {/* Back button */}
+                        <div className="flex justify-center">
+                            <button
+                                type="button"
+                                onClick={() => navigate('/login')}
+                                aria-label="Back to Sign In"
+                                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0021b2] text-white hover:bg-[#0020ad] transition-colors"
+                            >
+                                <IoArrowBackOutline className="w-5 h-5 text-white" />
+                            </button>
+                        </div>
                     </div>
                 </div>
 

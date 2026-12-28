@@ -1,20 +1,11 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import toast from 'react-hot-toast';
-import { FaTimes, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { IoCloseCircleSharp } from 'react-icons/io5';
 import { useAuth } from '../Context/AuthContext';
 
-{/* Field schema */}
-const TEXT_FIELDS = [
-    { name: 'firstName',       label: 'First Name',        type: 'text',     fallback: '', required: true,  placeholder: 'John' },
-    { name: 'lastName',        label: 'Last Name',         type: 'text',     fallback: '', required: true,  placeholder: 'Doe' },
-    { name: 'username',        label: 'Username',          type: 'text',     fallback: '', required: true,  placeholder: 'john.doe' },
-    { name: 'email',           label: 'Email',             type: 'email',    fallback: '', required: true,  placeholder: 'John.Doe@gaurishankar.gov.np' },
-    { name: 'phone',           label: 'Phone',             type: 'tel',      fallback: '', placeholder: '9801234567' },
-    { name: 'password',        label: 'Password',          type: 'password', fallback: '', required: true,  placeholder: 'Create a strong password' },
-    { name: 'confirmPassword', label: 'Confirm Password',  type: 'password', fallback: '', required: true,  placeholder: 'Confirm your password' },
-];
-
+{/* Role options */}
 const ROLE_OPTIONS = [
     { code: 'SYS_ADMIN', label: 'System Admin' },
     { code: 'ASSET_MANAGER', label: 'Asset Manager' },
@@ -24,6 +15,7 @@ const ROLE_OPTIONS = [
     { code: 'PUBLIC_USER', label: 'Public User' },
 ];
 
+{/* Ward options */}
 const WARD_OPTIONS = [
     'Ward 1', 'Ward 2', 'Ward 3', 'Ward 4', 'Ward 5',
     'Ward 6', 'Ward 7', 'Ward 8', 'Ward 9',
@@ -31,13 +23,17 @@ const WARD_OPTIONS = [
 
 const MUNICIPALITY = 'Gaurishankar Rural Municipality';
 
-const buildInitialForm = () => {
-    const form = {};
-    for (const f of TEXT_FIELDS) form[f.name] = f.fallback;
-    form.municipality = MUNICIPALITY;
-    form.ward = 'Ward 3';
-    return form;
-};
+const buildInitialForm = () => ({
+    firstName: '',
+    lastName: '',
+    username: '',
+    email: '',
+    phone: '',
+    password: '',
+    confirmPassword: '',
+    municipality: MUNICIPALITY,
+    ward: 'Ward 3',
+});
 
 const RegisterUserModal = ({ onClose }) => {
     const { addUser } = useAuth();
@@ -53,18 +49,22 @@ const RegisterUserModal = ({ onClose }) => {
     const onSubmit = async (e) => {
         e.preventDefault();
 
-        for (const field of TEXT_FIELDS) {
-            if (field.required && !form[field.name]?.trim()) {
-                toast.error(`${field.label} is required`);
-                return;
-            }
+        if (!form.firstName.trim() || !form.lastName.trim()) {
+            toast.error('First and last name are required');
+            return;
         }
-
+        if (!form.username.trim()) {
+            toast.error('Username is required');
+            return;
+        }
+        if (!form.email.trim()) {
+            toast.error('Email is required');
+            return;
+        }
         if (form.password.length < 8) {
             toast.error('Password must be at least 8 characters');
             return;
         }
-
         if (form.password !== form.confirmPassword) {
             toast.error('Passwords do not match');
             return;
@@ -92,111 +92,131 @@ const RegisterUserModal = ({ onClose }) => {
     };
 
     return createPortal(
-        <div className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div
+            className="fixed inset-0 z-9999 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+            onClick={onClose}
+        >
             <div
-                className="bg-white border border-black w-full max-w-2xl overflow-hidden rounded-4xl"
+                className="bg-white border border-black/50 w-full max-w-2xl overflow-hidden rounded-4xl shadow-2xl"
                 style={{
                     maxHeight: '90vh',
                     display: 'grid',
                     gridTemplateRows: 'auto 1fr auto',
                 }}
+                onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="px-6 py-4 border-b border-black flex items-center justify-between">
-                    <h2 className="text-lg font-semibold text-black">Register New User</h2>
+                <div className="px-6 sm:px-8 py-4 border-b border-black/50 flex items-center justify-between">
+                    <div>
+                        <h2 className="text-2xl font-semibold text-black">Register New User</h2>
+                        <p className="text-base text-black/70 mt-0.5">
+                            Fill in the user details below
+                        </p>
+                    </div>
                     <button
                         onClick={onClose}
-                        className="text-red-600 text-xl leading-none"
+                        className="text-[#ba0000] transition-all duration-300 hover:rotate-90 ease-in-out"
                         aria-label="Close"
                     >
-                        <FaTimes className="w-4 h-4" />
+                        <IoCloseCircleSharp className="w-8 h-8" />
                     </button>
                 </div>
 
-                {/* Form — scrollable middle */}
+                {/* Body */}
                 <div className="overflow-y-auto hide-scrollbar">
-                    <form onSubmit={onSubmit} id="register-user-form" className="p-6 space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {TEXT_FIELDS.map((field) => {
-                                if (field.name === 'password') {
-                                    return (
-                                        <PasswordField
-                                            key={field.name}
-                                            label={field.label}
-                                            name="password"
-                                            value={form.password}
-                                            onChange={onChange}
-                                            required={field.required}
-                                            placeholder={field.placeholder}
-                                            visible={showPassword}
-                                            onToggle={() => setShowPassword((v) => !v)}
-                                        />
-                                    );
-                                }
-                                if (field.name === 'confirmPassword') {
-                                    return (
-                                        <PasswordField
-                                            key={field.name}
-                                            label={field.label}
-                                            name="confirmPassword"
-                                            value={form.confirmPassword}
-                                            onChange={onChange}
-                                            required={field.required}
-                                            placeholder={field.placeholder}
-                                            visible={showConfirmPassword}
-                                            onToggle={() => setShowConfirmPassword((v) => !v)}
-                                        />
-                                    );
-                                }
-                                return (
-                                    <Field
-                                        key={field.name}
-                                        label={field.label}
-                                        name={field.name}
-                                        type={field.type}
-                                        value={form[field.name]}
-                                        onChange={onChange}
-                                        required={field.required}
-                                        placeholder={field.placeholder}
-                                    />
-                                );
-                            })}
-
-                            {/* Municipality — read-only */}
-                            <div>
-                                <label className="block text-xs font-medium text-black mb-1.5 uppercase tracking-wider">
-                                    Municipality
-                                </label>
-                                <input
-                                    type="text"
-                                    value={form.municipality}
-                                    disabled
-                                    className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none disabled:opacity-100"
+                    <form onSubmit={onSubmit} id="register-user-form" className="px-6 sm:px-8 py-6 space-y-8">
+                        {/* Section 1 — Basic Details */}
+                        <section>
+                            <SectionHeading>Basic Details</SectionHeading>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <Field
+                                    label="First Name"
+                                    name="firstName"
+                                    value={form.firstName}
+                                    onChange={onChange}
+                                    placeholder="John"
+                                    required
+                                />
+                                <Field
+                                    label="Last Name"
+                                    name="lastName"
+                                    value={form.lastName}
+                                    onChange={onChange}
+                                    placeholder="Doe"
+                                    required
+                                />
+                                <Field
+                                    label="Username"
+                                    name="username"
+                                    value={form.username}
+                                    onChange={onChange}
+                                    placeholder="john.doe"
+                                    required
+                                />
+                                <Field
+                                    label="Email"
+                                    name="email"
+                                    type="email"
+                                    value={form.email}
+                                    onChange={onChange}
+                                    placeholder="John.Doe@gaurishankar.gov.np"
+                                    required
                                 />
                             </div>
+                        </section>
 
-                            {/* Ward — dropdown */}
-                            <div>
-                                <label className="block text-xs font-medium text-black mb-1.5 uppercase tracking-wider">
-                                    Ward
-                                </label>
-                                <select
-                                    name="ward"
-                                    value={form.ward}
+                        <div className="h-px bg-black/15" />
+
+                        {/* Section 2 — Contact & Location */}
+                        <section>
+                            <SectionHeading>Contact &amp; Location</SectionHeading>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <Field
+                                    label="Phone"
+                                    name="phone"
+                                    type="tel"
+                                    value={form.phone}
                                     onChange={onChange}
-                                    className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2] appearance-none cursor-pointer"
-                                >
-                                    {WARD_OPTIONS.map((w) => (
-                                        <option key={w} value={w} className="bg-white text-black">
-                                            {w}
-                                        </option>
-                                    ))}
-                                </select>
+                                    placeholder="9801234567"
+                                />
+                                <div>
+                                    <label className="block text-base font-medium text-black mb-1.5">
+                                        Ward
+                                    </label>
+                                    <select
+                                        name="ward"
+                                        value={form.ward}
+                                        onChange={onChange}
+                                        className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2] appearance-none cursor-pointer"
+                                    >
+                                        {WARD_OPTIONS.map((w) => (
+                                            <option key={w} value={w} className="bg-white text-black">
+                                                {w}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <label className="block text-base font-medium text-black mb-1.5">
+                                        Municipality
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={form.municipality}
+                                        disabled
+                                        className="w-full px-3 py-2.5 bg-white border border-black text-black text-base focus:outline-none disabled:opacity-100"
+                                    />
+                                </div>
                             </div>
+                        </section>
 
-                            {/* Role — dropdown */}
-                            <div className="sm:col-span-2">
-                                <label className="block text-xs font-medium text-black mb-1.5 uppercase tracking-wider">
+                        <div className="h-px bg-black/15" />
+
+                        {/* Section 3 — Account & Access */}
+                        <section>
+                            <SectionHeading>Account &amp; Access</SectionHeading>
+                            <div>
+                                <label className="block text-base font-medium text-black mb-1.5">
                                     Role
                                 </label>
                                 <select
@@ -211,15 +231,53 @@ const RegisterUserModal = ({ onClose }) => {
                                     ))}
                                 </select>
                             </div>
+                        </section>
+
+                        <div className="h-px bg-black/15" />
+
+                        {/* Section 4 — Security */}
+                        <section>
+                            <SectionHeading>Security</SectionHeading>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <PasswordField
+                                    label="Password"
+                                    name="password"
+                                    value={form.password}
+                                    onChange={onChange}
+                                    placeholder="Create a strong password"
+                                    required
+                                    visible={showPassword}
+                                    onToggle={() => setShowPassword((v) => !v)}
+                                />
+                                <PasswordField
+                                    label="Confirm Password"
+                                    name="confirmPassword"
+                                    value={form.confirmPassword}
+                                    onChange={onChange}
+                                    placeholder="Confirm your password"
+                                    required
+                                    visible={showConfirmPassword}
+                                    onToggle={() => setShowConfirmPassword((v) => !v)}
+                                />
+                            </div>
+                        </section>
+
+                        {/* Info note */}
+                        <div className="border-l-[6px] border-l-[#0021b2] bg-black/5 px-4 py-3">
+                            <p className="text-base text-black leading-relaxed">
+                                Newly registered users are activated immediately and can
+                                sign in with the credentials set here.
+                            </p>
                         </div>
                     </form>
                 </div>
 
-                <div className="px-6 py-4 border-t border-black flex justify-end gap-3 bg-white">
+                {/* Footer */}
+                <div className="px-6 sm:px-8 py-4 border-t border-black/50 flex justify-end gap-3 bg-white">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="px-5 py-2.5 text-black font-medium hover:bg-black/5 transition-colors"
+                        className="px-5 py-2.5 text-black border border-black text-base font-medium hover:bg-black/5 transition-colors"
                     >
                         Cancel
                     </button>
@@ -227,7 +285,7 @@ const RegisterUserModal = ({ onClose }) => {
                         type="submit"
                         form="register-user-form"
                         disabled={busy}
-                        className="px-5 py-2.5 bg-[#0021b2] text-white font-medium hover:bg-[#0020ad] disabled:opacity-50 transition-colors"
+                        className="px-5 py-2.5 bg-[#0021b2] text-white text-base font-medium hover:bg-[#0020ad] disabled:opacity-50 transition-colors"
                     >
                         {busy ? 'Creating…' : 'Create User'}
                     </button>
@@ -238,34 +296,40 @@ const RegisterUserModal = ({ onClose }) => {
     );
 };
 
-{/* Reusable field */}
+{/* Section heading */}
+const SectionHeading = ({ children }) => (
+    <div className="flex items-center gap-2 mb-3">
+        <span className="w-1 h-5 bg-[#0021b2]" />
+        <h3 className="text-base font-semibold text-black uppercase tracking-wider">
+            {children}
+        </h3>
+    </div>
+);
+
+{/* Reusable text field */}
 const Field = ({ label, ...props }) => (
     <div>
-        <label className="block text-xs font-medium text-black mb-1.5 uppercase tracking-wider">
+        <label className="block text-base font-medium text-black mb-1.5">
             {label}
         </label>
         <input
             {...props}
-            className="w-full px-3 py-2.5 bg-white border border-black text-black placeholder-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2]"
+            className="w-full px-3 py-2.5 bg-white border border-black text-black placeholder-black/60 text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2]"
         />
     </div>
 );
 
-const PasswordField = ({
-    label,
-    visible,
-    onToggle,
-    ...props
-}) => (
+{/* Password field with show/hide toggle */}
+const PasswordField = ({ label, visible, onToggle, ...props }) => (
     <div>
-        <label className="block text-xs font-medium text-black mb-1.5 uppercase tracking-wider">
+        <label className="block text-base font-medium text-black mb-1.5">
             {label}
         </label>
         <div className="relative">
             <input
                 {...props}
                 type={visible ? 'text' : 'password'}
-                className="w-full pl-3 pr-11 py-2.5 bg-white border border-black text-black placeholder-black text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2]"
+                className="w-full px-3 pr-11 py-2.5 bg-white border border-black text-black placeholder-black/60 text-base focus:outline-none focus:ring-2 focus:ring-[#0021b2]"
             />
             <button
                 type="button"
@@ -275,9 +339,9 @@ const PasswordField = ({
                 tabIndex={-1}
             >
                 {visible ? (
-                    <FaEye className="w-4 h-4" />
+                    <FaEye className="w-5 h-5" />
                 ) : (
-                    <FaEyeSlash className="w-4 h-4" />
+                    <FaEyeSlash className="w-5 h-5" />
                 )}
             </button>
         </div>
